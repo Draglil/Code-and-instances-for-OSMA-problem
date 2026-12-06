@@ -1,3 +1,5 @@
+*Created by Leonid Ivanchenko*  
+
 ## Description
 Here you can find a LBN graph generator that builds instance tasks based on data about possible formats, conversions and operator implementations. Also presented here are some instances built using the LBN generator.
 
