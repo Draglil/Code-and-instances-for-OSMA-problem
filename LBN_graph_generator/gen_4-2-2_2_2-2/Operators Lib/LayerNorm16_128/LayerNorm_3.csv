@@ -1,0 +1,59 @@
+
+inputs
+id,label,shape,format
+i0,X,[16 128],f1
+
+parameters
+id,label,shape
+i1,Averaging matrix,[128 128]
+i2,Gamma,[1 128]
+i3,Beta,[1 128]
+
+output
+id,label,shape
+out,Out,[16 128],f1
+
+nodes
+id,label,EU,latency
+n0,DataCopy_7,MTE3,32
+n1,DataCopy_3,MTE1,30
+n2,mmad,CUBE,79
+n3,DataCopy_2,MTE1,86
+n4,DataCopy_5,VEC,28
+n5,Mul_flat,VEC,44
+n6,WholeReduceSum_Nz,VEC,156
+n7,Adds_flat,VEC,13
+n8,Sqrt_flat,VEC,135
+n9,Div_flat,VEC,21
+n10,Duplicate,VEC,11
+n11,Adds_x2,VEC,28
+n12,Transpose,VEC,20
+n13,Mul_Nz,VEC,163
+n14,FusedMulAdd_Nz,VEC,156
+
+edges
+src,dst
+i0,n0
+n0,n1
+n1,n2
+i1,n3
+n3,n2
+n2,n4
+n4,n5
+n5,n6
+n6,n7
+n7,n8
+n8,n9
+n10,n9
+n9,n11
+n11,n12
+n12,n13
+n4,n13
+n13,n14
+i2,n14
+i3,n14
+n14,out
+
+temp_buffers
+UB,L0A,L0C,L1,L0B
+6944,2048,2048,18432,16384

@@ -1,0 +1,6 @@
+seed: 31
+output: gen
+
+4-2-2-net
+2-line
+2-2-barrel
