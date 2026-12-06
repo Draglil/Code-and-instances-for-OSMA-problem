@@ -1,15 +1,16 @@
 """
-visualize_graph.py — визуализатор OPDAG (только по high-level-gen.csv).
+visualize_graph.py — visualizer of OPDAG (based only on high-level-gen.csv).
 
-Использование:
+Usage:
     python visualize_graph.py [gen_dir]
 
-По умолчанию ищет файл:
+By default, searches for the file:
     gen/high-level-gen.csv
 
-Строит:
-  1. Граф зависимостей (DAG) с раскраской по типу операции
-  2. Текстовую сводку в консоль
+Builds:
+  1. Dependency graph (DAG) colored by operation type
+  2. Text summary to the console
+  3. Saves the graph as gen/graph.png
 """
 
 import os
@@ -19,12 +20,11 @@ from collections import defaultdict
 
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
-import numpy as np
 
-ELEMENT_SIZE = 4  # байт на элемент
+ELEMENT_SIZE = 4  # bytes per element
 
 # ============================================================
-# Парсинг CSV
+# CSV Parsing
 # ============================================================
 
 def parse_csv_sections(path):
@@ -63,7 +63,7 @@ def prod_of_shape(shape):
 
 
 # ============================================================
-# Построение модели
+# Model Building
 # ============================================================
 
 def build_model(csv_path):
@@ -85,7 +85,6 @@ def build_model(csv_path):
             'id': inp['id'],
             'kind': 'input',
             'optype': 'input',
-            'shape': parse_shape_str(inp.get('shape', '')),
             'memory': 0,
         })
     for nd in nodes_hl:
@@ -95,7 +94,6 @@ def build_model(csv_path):
             'id': nd['id'],
             'kind': 'operator',
             'optype': nd['optype'],
-            'shape': shape_out,
             'memory': mem,
         })
 
@@ -126,7 +124,7 @@ def build_model(csv_path):
 
 
 # ============================================================
-# Раскладка DAG
+# DAG Layout
 # ============================================================
 
 def layered_layout(num_nodes, outs, incoming):
@@ -170,7 +168,7 @@ def fmt_num(x):
 
 
 # ============================================================
-# Граф
+# Graph
 # ============================================================
 
 def plot_dependency_graph(ax, model):
@@ -215,10 +213,9 @@ def plot_dependency_graph(ax, model):
                 fontsize=7, fontweight="bold", zorder=4)
 
         if info['kind'] == 'input':
-            sub = f"{info['shape']}"
+            sub = "input"
         else:
-            sig = fmt_num(info['memory'])
-            sub = f"{info['optype']}\nσ={sig}"
+            sub = f"{info['optype']}"
 
         ax.annotate(sub, xy=(x, y), xytext=(0, -16),
                     textcoords="offset points",
@@ -233,11 +230,11 @@ def plot_dependency_graph(ax, model):
         handles.append(mpatches.Patch(color=color_of_type[t], label=t))
     ax.legend(handles=handles, loc="upper left",
               bbox_to_anchor=(1.01, 1.0), fontsize=8,
-              title="Тип оператора", title_fontsize=9)
+              title="Operator Type", title_fontsize=9)
 
-    ax.set_title("OPDAG (id; σ — объём выхода)", fontsize=13)
-    ax.set_xlabel("Слой (топологический уровень)", fontsize=10)
-    ax.set_ylabel("Позиция внутри слоя", fontsize=10)
+    ax.set_title("OPDAG", fontsize=13)
+    ax.set_xlabel("Layer (topological level)", fontsize=10)
+    ax.set_ylabel("Position within layer", fontsize=10)
     ax.grid(True, alpha=0.2)
     ax.set_xticks(sorted(layers.keys()))
     ax.set_xticklabels([f"L{k}" for k in sorted(layers.keys())])
@@ -248,7 +245,7 @@ def plot_dependency_graph(ax, model):
 
 
 # ============================================================
-# Сводка
+# Summary
 # ============================================================
 
 def print_summary(model):
@@ -256,28 +253,24 @@ def print_summary(model):
     total_mem = sum(n['memory'] for n in ops)
 
     print("=" * 70)
-    print("СВОДКА ПО OPDAG")
+    print("OPDAG SUMMARY")
     print("=" * 70)
-    print(f"Всего узлов:          {model['total_nodes']}")
-    print(f"  Входов:             {model['num_inputs']}")
-    print(f"  Операторов:         {model['num_opers']}")
-    print(f"Уникальных типов:     {len(model['unique_op_types'])}")
+    print(f"Total nodes:          {model['total_nodes']}")
+    print(f"  Inputs:             {model['num_inputs']}")
+    print(f"  Operators:          {model['num_opers']}")
+    print(f"Unique types:         {len(model['unique_op_types'])}")
     print()
 
-    print("--- Операторы ---")
+    print("--- Operators ---")
     by_type = defaultdict(int)
     for n in ops:
         by_type[n['optype']] += 1
     for t in model['unique_op_types']:
-        print(f"  {t:<20s}: {by_type[t]:4d} оп.")
+        print(f"  {t:<20s}: {by_type[t]:4d} ops")
 
     print()
-    print("--- Память (объём выхода) ---")
-    if ops:
-        mems = [n['memory'] for n in ops]
-        print(f"  Сумма:    {fmt_num(total_mem)} байт")
-        print(f"  Минимум:  {fmt_num(min(mems))} байт")
-        print(f"  Максимум: {fmt_num(max(mems))} байт")
+    print("--- Total Memory (output size) ---")
+    print(f"  {fmt_num(total_mem)} bytes")
     print()
 
 
@@ -303,18 +296,23 @@ def maximize_figure(fig):
 
 def main(gen_dir='gen'):
     csv_path = os.path.join(gen_dir, 'high-level-gen.csv')
+    out_png_path = os.path.join(gen_dir, 'graph.png')
 
     if not os.path.exists(csv_path):
-        print(f"Ошибка: {csv_path} не найден")
+        print(f"Error: {csv_path} not found")
         sys.exit(1)
 
-    print(f"Загрузка: {csv_path}")
+    print(f"Loading: {csv_path}")
     model = build_model(csv_path)
     print_summary(model)
 
     fig, ax = plt.subplots(figsize=(16, 9), constrained_layout=True)
     plot_dependency_graph(ax, model)
     maximize_figure(fig)
+
+    # Сохраняем график в PNG перед показом
+    plt.savefig(out_png_path, dpi=150, bbox_inches='tight')
+    print(f"Graph saved to {out_png_path}")
 
     plt.show()
 
