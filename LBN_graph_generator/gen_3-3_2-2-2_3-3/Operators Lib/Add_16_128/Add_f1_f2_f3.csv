@@ -1,0 +1,21 @@
+inputs
+id,label,shape,format
+i0,A,[16 128],f1
+i1,B,[16 128],f2
+
+parameters
+id,label,shape
+
+output
+id,label,shape,format
+out,Out,[16 128],f3
+
+nodes
+id,label,EU,latency
+n0,Add_trivial,VECTOR,0
+
+edges
+src,dst
+i0,n0
+i1,n0
+n0,out

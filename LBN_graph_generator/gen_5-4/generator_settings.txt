@@ -1,0 +1,4 @@
+seed: 31
+output: gen
+
+5-4-barrel

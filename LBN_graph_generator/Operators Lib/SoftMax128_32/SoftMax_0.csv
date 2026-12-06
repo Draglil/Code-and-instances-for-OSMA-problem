@@ -1,0 +1,24 @@
+inputs
+id,label,shape,format
+i0,Input,[128 32],f1
+
+parameters
+id,label,shape
+
+output
+id,label,shape
+out,Output,[128 32],f1
+
+nodes
+id,label,EU,latency
+n0,TotalSoftMax,VEC,2431
+
+edges
+src,dst
+i0,n0
+n0,out
+
+
+temp_buffers
+L1,L0A,L0B,L0C,UB
+0,0,0,0,12928

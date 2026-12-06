@@ -1,0 +1,94 @@
+inputs
+id,label,shape
+i0,In X,[16 128]
+
+nodes
+id,optype,label,shape,shape_out
+n1,MatMulRHS,op_n1,[16 128 128],[16 128]
+n2,MatMulRHS,op_n2,[16 128 128],[16 128]
+n3,MatMulRHS,op_n3,[16 128 128],[16 128]
+n4,LayerNorm,op_n4,[16 128],[16 128]
+n5,LayerNorm,op_n5,[16 128],[16 128]
+n6,MatMulRHS,op_n6,[16 128 128],[16 128]
+n7,LayerNorm,op_n7,[16 128],[16 128]
+n8,MatMulRHS,op_n8,[16 128 128],[16 128]
+n9,LayerNorm,op_n9,[16 128],[16 128]
+n10,Add,op_n10,[16 128],[16 128]
+n11,Add,op_n11,[16 128],[16 128]
+n12,MatMulRHS,op_n12,[16 128 128],[16 128]
+n13,MatMulRHS,op_n13,[16 128 128],[16 128]
+n14,LayerNorm,op_n14,[16 128],[16 128]
+n15,LayerNorm,op_n15,[16 128],[16 128]
+n16,Add,op_n16,[16 128],[16 128]
+n17,LayerNorm,op_n17,[16 128],[16 128]
+n18,MatMulRHS,op_n18,[16 128 128],[16 128]
+n19,LayerNorm,op_n19,[16 128],[16 128]
+n20,MatMulRHS,op_n20,[16 128 128],[16 128]
+n21,MatMulRHS,op_n21,[16 128 128],[16 128]
+n22,Add,op_n22,[16 128],[16 128]
+n23,LayerNorm,op_n23,[16 128],[16 128]
+n24,LayerNorm,op_n24,[16 128],[16 128]
+n25,LayerNorm,op_n25,[16 128],[16 128]
+n26,MatMulRHS,op_n26,[16 128 128],[16 128]
+n27,MatMulRHS,op_n27,[16 128 128],[16 128]
+n28,Add,op_n28,[16 128],[16 128]
+n29,LayerNorm,op_n29,[16 128],[16 128]
+n30,LayerNorm,op_n30,[16 128],[16 128]
+n31,LayerNorm,op_n31,[16 128],[16 128]
+n32,MatMulRHS,op_n32,[16 128 128],[16 128]
+n33,MatMulRHS,op_n33,[16 128 128],[16 128]
+n34,LayerNorm,op_n34,[16 128],[16 128]
+n35,LayerNorm,op_n35,[16 128],[16 128]
+n36,MatMulRHS,op_n36,[16 128 128],[16 128]
+n37,MatMulRHS,op_n37,[16 128 128],[16 128]
+n38,Add,op_n38,[16 128],[16 128]
+n39,Add,op_n39,[16 128],[16 128]
+
+edges
+src,dst
+i0,n1
+n7,n10
+n8,n10
+n9,n11
+n10,n11
+n11,n12
+n12,n13
+n11,n14
+n14,n15
+n13,n16
+n15,n16
+n15,n17
+n16,n18
+n18,n19
+i0,n2
+n17,n20
+n20,n21
+n21,n22
+n19,n22
+n19,n23
+n23,n24
+n24,n25
+n22,n26
+n26,n27
+n27,n28
+n25,n28
+n28,n29
+i0,n3
+n28,n30
+n28,n31
+n29,n32
+n30,n33
+n31,n34
+n32,n35
+n33,n36
+n34,n37
+n35,n38
+n36,n38
+n38,n39
+n37,n39
+n1,n4
+n2,n5
+n3,n6
+n4,n7
+n5,n8
+n6,n9

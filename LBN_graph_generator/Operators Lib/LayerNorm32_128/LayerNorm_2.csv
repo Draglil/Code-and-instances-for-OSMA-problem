@@ -1,0 +1,57 @@
+
+inputs
+id,label,shape,format
+i0,X,[32 128],f1
+
+parameters
+id,label,shape
+i1,Gamma,[1 128]
+i2,Beta,[1 128]
+
+output
+id,label,shape
+out,Out,[32 128],f1
+
+nodes
+id,label,EU,latency
+n0,WholeReduceSum_Nz,VEC,287
+n1,Adds_x2,VEC,28
+n2,Transpose,VEC,20
+n3,Axpy_Nz,VEC,272
+n4,Muls_flat,VEC,38
+n5,Mul_flat,VEC,76
+n6,WholeReduceSum_Nz,VEC,287
+n7,Adds_flat,VEC,32
+n8,Sqrt_flat,VEC,135
+n9,Div_flat,VEC,21
+n10,Duplicate,VEC,11
+n11,Adds_x2,VEC,28
+n12,Transpose,VEC,20
+n13,Mul_Nz,VEC,307
+n14,FusedMulAdd_Nz,VEC,295
+
+edges
+src,dst
+i0,n0
+n0,n1
+n1,n2
+n2,n3
+n3,n4
+n4,n5
+n5,n6
+n6,n7
+n7,n8
+n8,n9
+n10,n9
+n9,n11
+n11,n12
+n12,n13
+n4,n13
+n13,n14
+i1,n14
+i2,n14
+n14,out
+
+temp_buffers
+UB
+14112
