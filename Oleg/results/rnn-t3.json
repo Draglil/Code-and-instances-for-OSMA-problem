@@ -1,0 +1,1560 @@
+{
+  "status": "FEASIBLE",
+  "makespan": 4357,
+  "initial_makespan": 5240,
+  "time_to_first_solution": 0.018175574019551277,
+  "elapsed_seconds": 300.00030479201814,
+  "evaluations": 253115,
+  "generations": 4518,
+  "horizon": 18964,
+  "workload_lower_bound": 1896,
+  "lower_bound": 1896,
+  "bound_search_status": "SIZE_LIMIT",
+  "bound_search_seconds": 0.0,
+  "optimality_proven": false,
+  "gap_ticks": 2461,
+  "gap_percent": 56.4838191416112,
+  "operators": {
+    "own_t1_j0": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 16,
+      "end": 1008,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 30,
+          "end": 60
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 800,
+          "end": 901
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 901,
+          "end": 980
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 980,
+          "end": 1008
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 16,
+          "end": 32
+        }
+      ]
+    },
+    "mix_t1_j0": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 0,
+      "end": 608,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 400,
+          "end": 501
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 501,
+          "end": 580
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 580,
+          "end": 608
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 0,
+          "end": 16
+        }
+      ]
+    },
+    "join_t1_j0": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 1008,
+      "end": 1008,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 1008,
+          "end": 1008
+        }
+      ]
+    },
+    "hidden_t1_j0": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 1024,
+      "end": 1064,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 1024,
+          "end": 1064
+        }
+      ]
+    },
+    "own_t1_j1": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 32,
+      "end": 1408,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 60,
+          "end": 90
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 1200,
+          "end": 1301
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 1301,
+          "end": 1380
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 1380,
+          "end": 1408
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 32,
+          "end": 48
+        }
+      ]
+    },
+    "mix_t1_j1": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 48,
+      "end": 1808,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 90,
+          "end": 120
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 1600,
+          "end": 1701
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 1701,
+          "end": 1780
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 1780,
+          "end": 1808
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 48,
+          "end": 64
+        }
+      ]
+    },
+    "join_t1_j1": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 1808,
+      "end": 1808,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 1808,
+          "end": 1808
+        }
+      ]
+    },
+    "hidden_t1_j1": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 1808,
+      "end": 1848,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 1808,
+          "end": 1848
+        }
+      ]
+    },
+    "own_t1_j2": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 608,
+      "end": 2208,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 608,
+          "end": 638
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 2000,
+          "end": 2101
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 2101,
+          "end": 2180
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 2180,
+          "end": 2208
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 608,
+          "end": 624
+        }
+      ]
+    },
+    "mix_t1_j2": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 1008,
+      "end": 2608,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 1008,
+          "end": 1038
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 2400,
+          "end": 2501
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 2501,
+          "end": 2580
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 2580,
+          "end": 2608
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 1008,
+          "end": 1024
+        }
+      ]
+    },
+    "join_t1_j2": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 2608,
+      "end": 2608,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 2608,
+          "end": 2608
+        }
+      ]
+    },
+    "hidden_t1_j2": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 2608,
+      "end": 2648,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 2608,
+          "end": 2648
+        }
+      ]
+    },
+    "own_t1_j3": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 2088,
+      "end": 3008,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 2232,
+          "end": 2262
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 2800,
+          "end": 2901
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 2901,
+          "end": 2980
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 2980,
+          "end": 3008
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 2088,
+          "end": 2104
+        }
+      ]
+    },
+    "mix_t1_j3": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 2500,
+      "end": 3408,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 2632,
+          "end": 2662
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 3200,
+          "end": 3301
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 3301,
+          "end": 3380
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 3380,
+          "end": 3408
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 2500,
+          "end": 2516
+        }
+      ]
+    },
+    "join_t1_j3": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 3408,
+      "end": 3408,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 3408,
+          "end": 3408
+        }
+      ]
+    },
+    "hidden_t1_j3": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 3408,
+      "end": 3448,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 3408,
+          "end": 3448
+        }
+      ]
+    },
+    "own_t2_j0": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 1648,
+      "end": 1939,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 1701,
+          "end": 1731
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 1731,
+          "end": 1832
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 1832,
+          "end": 1911
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 1911,
+          "end": 1939
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 1648,
+          "end": 1664
+        }
+      ]
+    },
+    "mix_t2_j0": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 1832,
+      "end": 2088,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 1832,
+          "end": 1862
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 1880,
+          "end": 1981
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 1981,
+          "end": 2060
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 2060,
+          "end": 2088
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 1848,
+          "end": 1864
+        }
+      ]
+    },
+    "join_t2_j0": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 2088,
+      "end": 2088,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 2088,
+          "end": 2088
+        }
+      ]
+    },
+    "hidden_t2_j0": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 2104,
+      "end": 2144,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 2104,
+          "end": 2144
+        }
+      ]
+    },
+    "own_t2_j1": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 1939,
+      "end": 2339,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 2101,
+          "end": 2131
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 2131,
+          "end": 2232
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 2232,
+          "end": 2311
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 2311,
+          "end": 2339
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 1939,
+          "end": 1955
+        }
+      ]
+    },
+    "mix_t2_j1": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 2648,
+      "end": 2900,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 2662,
+          "end": 2692
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 2692,
+          "end": 2793
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 2793,
+          "end": 2872
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 2872,
+          "end": 2900
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 2648,
+          "end": 2664
+        }
+      ]
+    },
+    "join_t2_j1": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 2900,
+      "end": 2900,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 2900,
+          "end": 2900
+        }
+      ]
+    },
+    "hidden_t2_j1": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 2900,
+      "end": 2940,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 2900,
+          "end": 2940
+        }
+      ]
+    },
+    "own_t2_j2": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 2739,
+      "end": 3139,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 2901,
+          "end": 2931
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 2931,
+          "end": 3032
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 3032,
+          "end": 3111
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 3111,
+          "end": 3139
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 2739,
+          "end": 2755
+        }
+      ]
+    },
+    "mix_t2_j2": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 3139,
+      "end": 3688,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 3402,
+          "end": 3432
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 3480,
+          "end": 3581
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 3581,
+          "end": 3660
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 3660,
+          "end": 3688
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 3139,
+          "end": 3155
+        }
+      ]
+    },
+    "join_t2_j2": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 3688,
+      "end": 3688,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 3688,
+          "end": 3688
+        }
+      ]
+    },
+    "hidden_t2_j2": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 3688,
+      "end": 3728,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 3688,
+          "end": 3728
+        }
+      ]
+    },
+    "own_t2_j3": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 3270,
+      "end": 3789,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 3432,
+          "end": 3462
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 3581,
+          "end": 3682
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 3682,
+          "end": 3761
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 3761,
+          "end": 3789
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 3270,
+          "end": 3286
+        }
+      ]
+    },
+    "mix_t2_j3": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 1408,
+      "end": 1648,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 1408,
+          "end": 1438
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 1440,
+          "end": 1541
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 1541,
+          "end": 1620
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 1620,
+          "end": 1648
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 1408,
+          "end": 1424
+        }
+      ]
+    },
+    "join_t2_j3": {
+      "implementation": "Add_16_128/Add_f1_f1_f1.csv",
+      "implementation_index": 43,
+      "start": 3789,
+      "end": 3789,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 3789,
+          "end": 3789
+        }
+      ]
+    },
+    "hidden_t2_j3": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 3936,
+      "end": 3976,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 3936,
+          "end": 3976
+        }
+      ]
+    },
+    "own_t3_j0": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 2339,
+      "end": 2739,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 2501,
+          "end": 2531
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 2531,
+          "end": 2632
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 2632,
+          "end": 2711
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 2711,
+          "end": 2739
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 2339,
+          "end": 2355
+        }
+      ]
+    },
+    "mix_t3_j0": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 2940,
+      "end": 3270,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 3032,
+          "end": 3062
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 3062,
+          "end": 3163
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 3163,
+          "end": 3242
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 3242,
+          "end": 3270
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 2940,
+          "end": 2956
+        }
+      ]
+    },
+    "join_t3_j0": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 3270,
+      "end": 3270,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 3270,
+          "end": 3270
+        }
+      ]
+    },
+    "hidden_t3_j0": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 3286,
+      "end": 3326,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 3286,
+          "end": 3326
+        }
+      ]
+    },
+    "own_t3_j1": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 3008,
+      "end": 3509,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 3163,
+          "end": 3193
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 3301,
+          "end": 3402
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 3402,
+          "end": 3481
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 3481,
+          "end": 3509
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 3008,
+          "end": 3024
+        }
+      ]
+    },
+    "mix_t3_j1": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 3728,
+      "end": 4004,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 3742,
+          "end": 3772
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 3772,
+          "end": 3873
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 3873,
+          "end": 3952
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 3976,
+          "end": 4004
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 3728,
+          "end": 3744
+        }
+      ]
+    },
+    "join_t3_j1": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 4004,
+      "end": 4004,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 4004,
+          "end": 4004
+        }
+      ]
+    },
+    "hidden_t3_j1": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 4020,
+      "end": 4060,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 4020,
+          "end": 4060
+        }
+      ]
+    },
+    "own_t3_j2": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 3873,
+      "end": 4127,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 3873,
+          "end": 3903
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 3903,
+          "end": 4004
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 4020,
+          "end": 4099
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 4099,
+          "end": 4127
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 4004,
+          "end": 4020
+        }
+      ]
+    },
+    "mix_t3_j2": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 3448,
+      "end": 4216,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 3682,
+          "end": 3712
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 4008,
+          "end": 4109
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 4109,
+          "end": 4188
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 4188,
+          "end": 4216
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 3448,
+          "end": 3464
+        }
+      ]
+    },
+    "join_t3_j2": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 4216,
+      "end": 4216,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 4216,
+          "end": 4216
+        }
+      ]
+    },
+    "hidden_t3_j2": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 4216,
+      "end": 4256,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 4216,
+          "end": 4256
+        }
+      ]
+    },
+    "own_t3_j3": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 3509,
+      "end": 4317,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 3712,
+          "end": 3742
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 4109,
+          "end": 4210
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 4210,
+          "end": 4289
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 4289,
+          "end": 4317
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 3509,
+          "end": 3525
+        }
+      ]
+    },
+    "mix_t3_j3": {
+      "implementation": "MatMulRHS16_128_128/MatMulRHS_3.csv",
+      "implementation_index": 3,
+      "start": 2208,
+      "end": 2500,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "MTE1",
+          "start": 2262,
+          "end": 2292
+        },
+        {
+          "id": "n1",
+          "unit": "MTE1",
+          "start": 2292,
+          "end": 2393
+        },
+        {
+          "id": "n2",
+          "unit": "CUBE",
+          "start": 2393,
+          "end": 2472
+        },
+        {
+          "id": "n3",
+          "unit": "VECTOR",
+          "start": 2472,
+          "end": 2500
+        },
+        {
+          "id": "n4",
+          "unit": "VECTOR",
+          "start": 2208,
+          "end": 2224
+        }
+      ]
+    },
+    "join_t3_j3": {
+      "implementation": "Add_16_128/Add_f1_f1_f0.csv",
+      "implementation_index": 42,
+      "start": 4317,
+      "end": 4317,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 4317,
+          "end": 4317
+        }
+      ]
+    },
+    "hidden_t3_j3": {
+      "implementation": "ReLU_16_128/ReLU_0.csv",
+      "implementation_index": 0,
+      "start": 4317,
+      "end": 4357,
+      "instructions": [
+        {
+          "id": "n0",
+          "unit": "VECTOR",
+          "start": 4317,
+          "end": 4357
+        }
+      ]
+    }
+  },
+  "conversions": [
+    {
+      "edge": 0,
+      "producer": "h0",
+      "consumer": "own_t1_j0",
+      "port": 0,
+      "from_format": "f5",
+      "to_format": "f2",
+      "unit": "MTE2",
+      "start": 400,
+      "end": 800
+    },
+    {
+      "edge": 1,
+      "producer": "h0",
+      "consumer": "mix_t1_j0",
+      "port": 0,
+      "from_format": "f5",
+      "to_format": "f2",
+      "unit": "MTE2",
+      "start": 0,
+      "end": 400
+    },
+    {
+      "edge": 5,
+      "producer": "h0",
+      "consumer": "own_t1_j1",
+      "port": 0,
+      "from_format": "f5",
+      "to_format": "f2",
+      "unit": "MTE2",
+      "start": 800,
+      "end": 1200
+    },
+    {
+      "edge": 6,
+      "producer": "h0",
+      "consumer": "mix_t1_j1",
+      "port": 0,
+      "from_format": "f5",
+      "to_format": "f2",
+      "unit": "MTE2",
+      "start": 1200,
+      "end": 1600
+    },
+    {
+      "edge": 10,
+      "producer": "h0",
+      "consumer": "own_t1_j2",
+      "port": 0,
+      "from_format": "f5",
+      "to_format": "f2",
+      "unit": "MTE2",
+      "start": 1600,
+      "end": 2000
+    },
+    {
+      "edge": 11,
+      "producer": "h0",
+      "consumer": "mix_t1_j2",
+      "port": 0,
+      "from_format": "f5",
+      "to_format": "f2",
+      "unit": "MTE2",
+      "start": 2000,
+      "end": 2400
+    },
+    {
+      "edge": 15,
+      "producer": "h0",
+      "consumer": "own_t1_j3",
+      "port": 0,
+      "from_format": "f5",
+      "to_format": "f2",
+      "unit": "MTE2",
+      "start": 2400,
+      "end": 2800
+    },
+    {
+      "edge": 16,
+      "producer": "h0",
+      "consumer": "mix_t1_j3",
+      "port": 0,
+      "from_format": "f5",
+      "to_format": "f2",
+      "unit": "MTE2",
+      "start": 2800,
+      "end": 3200
+    },
+    {
+      "edge": 20,
+      "producer": "hidden_t1_j0",
+      "consumer": "own_t2_j0",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 1648,
+      "end": 1680
+    },
+    {
+      "edge": 21,
+      "producer": "hidden_t1_j1",
+      "consumer": "mix_t2_j0",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 1848,
+      "end": 1880
+    },
+    {
+      "edge": 25,
+      "producer": "hidden_t1_j1",
+      "consumer": "own_t2_j1",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 1939,
+      "end": 1971
+    },
+    {
+      "edge": 26,
+      "producer": "hidden_t1_j2",
+      "consumer": "mix_t2_j1",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 2648,
+      "end": 2680
+    },
+    {
+      "edge": 30,
+      "producer": "hidden_t1_j2",
+      "consumer": "own_t2_j2",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 2739,
+      "end": 2771
+    },
+    {
+      "edge": 31,
+      "producer": "hidden_t1_j3",
+      "consumer": "mix_t2_j2",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 3448,
+      "end": 3480
+    },
+    {
+      "edge": 35,
+      "producer": "hidden_t1_j3",
+      "consumer": "own_t2_j3",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 3480,
+      "end": 3512
+    },
+    {
+      "edge": 36,
+      "producer": "hidden_t1_j0",
+      "consumer": "mix_t2_j3",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 1408,
+      "end": 1440
+    },
+    {
+      "edge": 39,
+      "producer": "join_t2_j3",
+      "consumer": "hidden_t2_j3",
+      "port": 0,
+      "from_format": "f1",
+      "to_format": "f0",
+      "unit": "VECTOR",
+      "start": 3789,
+      "end": 3936
+    },
+    {
+      "edge": 40,
+      "producer": "hidden_t2_j0",
+      "consumer": "own_t3_j0",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 2339,
+      "end": 2371
+    },
+    {
+      "edge": 41,
+      "producer": "hidden_t2_j1",
+      "consumer": "mix_t3_j0",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 2940,
+      "end": 2972
+    },
+    {
+      "edge": 45,
+      "producer": "hidden_t2_j1",
+      "consumer": "own_t3_j1",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 3008,
+      "end": 3040
+    },
+    {
+      "edge": 46,
+      "producer": "hidden_t2_j2",
+      "consumer": "mix_t3_j1",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 3728,
+      "end": 3760
+    },
+    {
+      "edge": 50,
+      "producer": "hidden_t2_j2",
+      "consumer": "own_t3_j2",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 3789,
+      "end": 3821
+    },
+    {
+      "edge": 51,
+      "producer": "hidden_t2_j3",
+      "consumer": "mix_t3_j2",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 3976,
+      "end": 4008
+    },
+    {
+      "edge": 55,
+      "producer": "hidden_t2_j3",
+      "consumer": "own_t3_j3",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 4008,
+      "end": 4040
+    },
+    {
+      "edge": 56,
+      "producer": "hidden_t2_j0",
+      "consumer": "mix_t3_j3",
+      "port": 0,
+      "from_format": "f0",
+      "to_format": "f2",
+      "unit": "MTE3",
+      "start": 2208,
+      "end": 2240
+    }
+  ],
+  "graph": "rnn-t3",
+  "operator_count": 48,
+  "edge_count": 60,
+  "ortools": "9.15.6755",
+  "time_limit_s": 300,
+  "population": 64,
+  "elites": 8,
+  "mutants": 3,
+  "offspring": 53,
+  "seed": 0,
+  "verification": {
+    "status": "OPTIMAL",
+    "makespan": 4357,
+    "matches": true,
+    "seconds": 0.3136975110101048
+  }
+}
