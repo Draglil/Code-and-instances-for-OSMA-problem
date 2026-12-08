@@ -1,0 +1,35 @@
+{
+  "graph": "rnn-t120",
+  "steps": 120,
+  "width": 4,
+  "operators": 1920,
+  "data_edges": 2400,
+  "heuristic": {
+    "status": "FEASIBLE",
+    "makespan": 130171,
+    "initial_makespan": 130171,
+    "time_to_first_solution": 3.655706913006725,
+    "elapsed_seconds": 60.88488632700319,
+    "evaluations": 75,
+    "generations": 0,
+    "verification": {
+      "status": "OPTIMAL",
+      "makespan": 130171,
+      "matches": true,
+      "elapsed_seconds": 65.29235132400208
+    },
+    "seed": 0,
+    "time_limit_s": 60
+  },
+  "cp_sat": {
+    "status": "UNKNOWN",
+    "workers": 4,
+    "solver_time_limit_s": 15,
+    "best_bound": 0.0,
+    "makespan": null,
+    "time_to_first_solution_s": null,
+    "wall_time_s": 42.714059195997834,
+    "solver_wall_time_s": 11.4043,
+    "stopped_after_presolve": true
+  }
+}

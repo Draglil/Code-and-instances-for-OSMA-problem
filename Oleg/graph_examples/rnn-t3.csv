@@ -1,0 +1,186 @@
+# family=rnn width=4 depth=3
+inputs
+id,label,shape
+h0,h0,[16 128]
+
+parameters
+id,label,shape
+p_own_j0_weight,p_own_j0_weight,[128 128]
+p_own_j0_bias,p_own_j0_bias,[128]
+p_mix_j0_weight,p_mix_j0_weight,[128 128]
+p_mix_j0_bias,p_mix_j0_bias,[128]
+p_own_j1_weight,p_own_j1_weight,[128 128]
+p_own_j1_bias,p_own_j1_bias,[128]
+p_mix_j1_weight,p_mix_j1_weight,[128 128]
+p_mix_j1_bias,p_mix_j1_bias,[128]
+p_own_j2_weight,p_own_j2_weight,[128 128]
+p_own_j2_bias,p_own_j2_bias,[128]
+p_mix_j2_weight,p_mix_j2_weight,[128 128]
+p_mix_j2_bias,p_mix_j2_bias,[128]
+p_own_j3_weight,p_own_j3_weight,[128 128]
+p_own_j3_bias,p_own_j3_bias,[128]
+p_mix_j3_weight,p_mix_j3_weight,[128 128]
+p_mix_j3_bias,p_mix_j3_bias,[128]
+
+nodes
+id,optype,label,shape,shape_out
+own_t1_j0,MatMulRHS,own_t1_j0,[16 128 128],[16 128]
+mix_t1_j0,MatMulRHS,mix_t1_j0,[16 128 128],[16 128]
+join_t1_j0,Add,join_t1_j0,[16 128],[16 128]
+hidden_t1_j0,ReLU,hidden_t1_j0,[16 128],[16 128]
+own_t1_j1,MatMulRHS,own_t1_j1,[16 128 128],[16 128]
+mix_t1_j1,MatMulRHS,mix_t1_j1,[16 128 128],[16 128]
+join_t1_j1,Add,join_t1_j1,[16 128],[16 128]
+hidden_t1_j1,ReLU,hidden_t1_j1,[16 128],[16 128]
+own_t1_j2,MatMulRHS,own_t1_j2,[16 128 128],[16 128]
+mix_t1_j2,MatMulRHS,mix_t1_j2,[16 128 128],[16 128]
+join_t1_j2,Add,join_t1_j2,[16 128],[16 128]
+hidden_t1_j2,ReLU,hidden_t1_j2,[16 128],[16 128]
+own_t1_j3,MatMulRHS,own_t1_j3,[16 128 128],[16 128]
+mix_t1_j3,MatMulRHS,mix_t1_j3,[16 128 128],[16 128]
+join_t1_j3,Add,join_t1_j3,[16 128],[16 128]
+hidden_t1_j3,ReLU,hidden_t1_j3,[16 128],[16 128]
+own_t2_j0,MatMulRHS,own_t2_j0,[16 128 128],[16 128]
+mix_t2_j0,MatMulRHS,mix_t2_j0,[16 128 128],[16 128]
+join_t2_j0,Add,join_t2_j0,[16 128],[16 128]
+hidden_t2_j0,ReLU,hidden_t2_j0,[16 128],[16 128]
+own_t2_j1,MatMulRHS,own_t2_j1,[16 128 128],[16 128]
+mix_t2_j1,MatMulRHS,mix_t2_j1,[16 128 128],[16 128]
+join_t2_j1,Add,join_t2_j1,[16 128],[16 128]
+hidden_t2_j1,ReLU,hidden_t2_j1,[16 128],[16 128]
+own_t2_j2,MatMulRHS,own_t2_j2,[16 128 128],[16 128]
+mix_t2_j2,MatMulRHS,mix_t2_j2,[16 128 128],[16 128]
+join_t2_j2,Add,join_t2_j2,[16 128],[16 128]
+hidden_t2_j2,ReLU,hidden_t2_j2,[16 128],[16 128]
+own_t2_j3,MatMulRHS,own_t2_j3,[16 128 128],[16 128]
+mix_t2_j3,MatMulRHS,mix_t2_j3,[16 128 128],[16 128]
+join_t2_j3,Add,join_t2_j3,[16 128],[16 128]
+hidden_t2_j3,ReLU,hidden_t2_j3,[16 128],[16 128]
+own_t3_j0,MatMulRHS,own_t3_j0,[16 128 128],[16 128]
+mix_t3_j0,MatMulRHS,mix_t3_j0,[16 128 128],[16 128]
+join_t3_j0,Add,join_t3_j0,[16 128],[16 128]
+hidden_t3_j0,ReLU,hidden_t3_j0,[16 128],[16 128]
+own_t3_j1,MatMulRHS,own_t3_j1,[16 128 128],[16 128]
+mix_t3_j1,MatMulRHS,mix_t3_j1,[16 128 128],[16 128]
+join_t3_j1,Add,join_t3_j1,[16 128],[16 128]
+hidden_t3_j1,ReLU,hidden_t3_j1,[16 128],[16 128]
+own_t3_j2,MatMulRHS,own_t3_j2,[16 128 128],[16 128]
+mix_t3_j2,MatMulRHS,mix_t3_j2,[16 128 128],[16 128]
+join_t3_j2,Add,join_t3_j2,[16 128],[16 128]
+hidden_t3_j2,ReLU,hidden_t3_j2,[16 128],[16 128]
+own_t3_j3,MatMulRHS,own_t3_j3,[16 128 128],[16 128]
+mix_t3_j3,MatMulRHS,mix_t3_j3,[16 128 128],[16 128]
+join_t3_j3,Add,join_t3_j3,[16 128],[16 128]
+hidden_t3_j3,ReLU,hidden_t3_j3,[16 128],[16 128]
+
+edges
+src,dst
+h0,own_t1_j0
+p_own_j0_weight,own_t1_j0
+p_own_j0_bias,own_t1_j0
+h0,mix_t1_j0
+p_mix_j0_weight,mix_t1_j0
+p_mix_j0_bias,mix_t1_j0
+own_t1_j0,join_t1_j0
+mix_t1_j0,join_t1_j0
+join_t1_j0,hidden_t1_j0
+h0,own_t1_j1
+p_own_j1_weight,own_t1_j1
+p_own_j1_bias,own_t1_j1
+h0,mix_t1_j1
+p_mix_j1_weight,mix_t1_j1
+p_mix_j1_bias,mix_t1_j1
+own_t1_j1,join_t1_j1
+mix_t1_j1,join_t1_j1
+join_t1_j1,hidden_t1_j1
+h0,own_t1_j2
+p_own_j2_weight,own_t1_j2
+p_own_j2_bias,own_t1_j2
+h0,mix_t1_j2
+p_mix_j2_weight,mix_t1_j2
+p_mix_j2_bias,mix_t1_j2
+own_t1_j2,join_t1_j2
+mix_t1_j2,join_t1_j2
+join_t1_j2,hidden_t1_j2
+h0,own_t1_j3
+p_own_j3_weight,own_t1_j3
+p_own_j3_bias,own_t1_j3
+h0,mix_t1_j3
+p_mix_j3_weight,mix_t1_j3
+p_mix_j3_bias,mix_t1_j3
+own_t1_j3,join_t1_j3
+mix_t1_j3,join_t1_j3
+join_t1_j3,hidden_t1_j3
+hidden_t1_j0,own_t2_j0
+p_own_j0_weight,own_t2_j0
+p_own_j0_bias,own_t2_j0
+hidden_t1_j1,mix_t2_j0
+p_mix_j0_weight,mix_t2_j0
+p_mix_j0_bias,mix_t2_j0
+own_t2_j0,join_t2_j0
+mix_t2_j0,join_t2_j0
+join_t2_j0,hidden_t2_j0
+hidden_t1_j1,own_t2_j1
+p_own_j1_weight,own_t2_j1
+p_own_j1_bias,own_t2_j1
+hidden_t1_j2,mix_t2_j1
+p_mix_j1_weight,mix_t2_j1
+p_mix_j1_bias,mix_t2_j1
+own_t2_j1,join_t2_j1
+mix_t2_j1,join_t2_j1
+join_t2_j1,hidden_t2_j1
+hidden_t1_j2,own_t2_j2
+p_own_j2_weight,own_t2_j2
+p_own_j2_bias,own_t2_j2
+hidden_t1_j3,mix_t2_j2
+p_mix_j2_weight,mix_t2_j2
+p_mix_j2_bias,mix_t2_j2
+own_t2_j2,join_t2_j2
+mix_t2_j2,join_t2_j2
+join_t2_j2,hidden_t2_j2
+hidden_t1_j3,own_t2_j3
+p_own_j3_weight,own_t2_j3
+p_own_j3_bias,own_t2_j3
+hidden_t1_j0,mix_t2_j3
+p_mix_j3_weight,mix_t2_j3
+p_mix_j3_bias,mix_t2_j3
+own_t2_j3,join_t2_j3
+mix_t2_j3,join_t2_j3
+join_t2_j3,hidden_t2_j3
+hidden_t2_j0,own_t3_j0
+p_own_j0_weight,own_t3_j0
+p_own_j0_bias,own_t3_j0
+hidden_t2_j1,mix_t3_j0
+p_mix_j0_weight,mix_t3_j0
+p_mix_j0_bias,mix_t3_j0
+own_t3_j0,join_t3_j0
+mix_t3_j0,join_t3_j0
+join_t3_j0,hidden_t3_j0
+hidden_t2_j1,own_t3_j1
+p_own_j1_weight,own_t3_j1
+p_own_j1_bias,own_t3_j1
+hidden_t2_j2,mix_t3_j1
+p_mix_j1_weight,mix_t3_j1
+p_mix_j1_bias,mix_t3_j1
+own_t3_j1,join_t3_j1
+mix_t3_j1,join_t3_j1
+join_t3_j1,hidden_t3_j1
+hidden_t2_j2,own_t3_j2
+p_own_j2_weight,own_t3_j2
+p_own_j2_bias,own_t3_j2
+hidden_t2_j3,mix_t3_j2
+p_mix_j2_weight,mix_t3_j2
+p_mix_j2_bias,mix_t3_j2
+own_t3_j2,join_t3_j2
+mix_t3_j2,join_t3_j2
+join_t3_j2,hidden_t3_j2
+hidden_t2_j3,own_t3_j3
+p_own_j3_weight,own_t3_j3
+p_own_j3_bias,own_t3_j3
+hidden_t2_j0,mix_t3_j3
+p_mix_j3_weight,mix_t3_j3
+p_mix_j3_bias,mix_t3_j3
+own_t3_j3,join_t3_j3
+mix_t3_j3,join_t3_j3
+join_t3_j3,hidden_t3_j3
+
