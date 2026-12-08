@@ -1,0 +1,68 @@
+LOAD_SECONDS 0.16955471599794691
+
+Starting CP-SAT solver v9.15.6755
+Parameters: max_time_in_seconds: 15 log_search_progress: true num_workers: 4
+
+Initial optimization model '': (model_fingerprint: 0x506989c92d5fdaf9)
+#Variables: 1'091'526 (#ints: 1 in objective) (1'085'266 primary variables)
+  - 120'960 Booleans in [0,1]
+  - 970'566 in [0,1000000]
+#kCumulative: 5 (#intervals: 120'960, #optional: 120'960, #variable_sizes: 120'960)
+#kInterval: 365'281 (#enforced: 365'280)
+#kLinMax: 1 (#expressions: 1'920)
+#kLinear1: 498
+#kLinear2: 1'770'249 (#enforced: 1'104'960)
+#kLinear3: 714'216 (#enforced: 227'520)
+#kLinearN: 3'840 (#terms: 120'480)
+#kNoOverlap: 5 (#intervals: 137'760, #optional: 137'760)
+
+Starting presolve at 2.87s
+  6.22e-06s  0.00e+00d  [MergeNoOverlap] 
+  8.38e-07s  0.00e+00d  [MergeNoOverlap2D] 
+
+Presolve summary:
+  - 0 affine relations were detected.
+  - rule 'enforcement: always false' was applied 142'080 times.
+  - rule 'linear1: x in domain' was applied 71'523 times.
+  - rule 'linear: always true' was applied 411'272 times.
+  - rule 'linear: empty' was applied 1'344 times.
+  - rule 'linear: fixed or dup variables' was applied 419'617 times.
+  - rule 'presolve: 2 unused variables removed.' was applied 1 time.
+
+Presolved optimization model '': (model_fingerprint: 0xdca3012df5bce0fd)
+#Variables: 1'020'005 (#ints: 1 in objective) (1'011'843 primary variables)
+  - 49'440 Booleans in [0,1]
+  - 970'563 in [0,1000000]
+  - 2 constants in {0,1} 
+#kCumulative: 5 (#intervals: 120'960, #optional: 120'960, #variable_sizes: 120'960)
+#kInterval: 365'281 (#enforced: 365'280)
+#kLinMax: 1 (#expressions: 1'920)
+#kLinear1: 232'032
+#kLinear2: 1'444'793 (#enforced: 1'096'800)
+#kLinear3: 548'160 (#enforced: 455'040)
+#kLinearN: 2'880 (#terms: 46'560)
+#kNoOverlap: 5 (#intervals: 137'760, #optional: 137'760)
+Stopped after presolve.
+PresolvedNumVariables: 1020005
+PresolvedNumConstraints: 2593157
+PresolvedNumTerms: 7689782
+CpSolverResponse summary:
+status: UNKNOWN
+objective: 0
+best_bound: 0
+integers: 0
+booleans: 0
+conflicts: 0
+branches: 0
+propagations: 0
+integer_propagations: 0
+restarts: 0
+lp_iterations: 0
+walltime: 11.4043
+usertime: 11.4043
+deterministic_time: 0
+gap_integral: 0
+
+Решение не найдено
+RESULT ('UNKNOWN', None)
+WALL_SECONDS 42.714059195997834
