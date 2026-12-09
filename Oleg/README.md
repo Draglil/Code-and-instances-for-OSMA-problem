@@ -40,3 +40,11 @@ python3 Oleg/generate_encoder_decoder.py --depth 1 6 36
 ```
 
 Без аргументов оба генератора используют размеры 1, 6 и 36. CSV и схемы PNG записываются в `Oleg/graph_examples/`. Другую папку задаёт `--output`.
+
+## Схема графа из CSV
+
+```bash
+python3 Oleg/figures.py LBN_graph_generator/gen_5-4/high-level-gen.csv --output gen_5-4.png
+```
+
+Команда сохраняет схему в `gen_5-4.png`. Можно передать путь к любому CSV графа OSMA с разделами `inputs`, `nodes` и `edges`. Если опустить `--output`, PNG появится рядом с CSV под тем же именем. Для отрисовки нужен только Pillow (`python3 -m pip install "Pillow>=10.1"`).
