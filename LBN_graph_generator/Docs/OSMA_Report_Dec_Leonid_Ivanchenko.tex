@@ -1,0 +1,489 @@
+\documentclass[12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\DeclareUnicodeCharacter{00A0}{~}
+
+\geometry{margin=2cm}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10}
+}
+
+\title{Генератор примеров вычислительных графов для NPU на основе LBN графов и эвристические алгоритмы планирования}
+\author{Леонид Иванченко}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Введение}
+Для тестирования алгоритмов планирования вычислений (OSMA) и проверки их масштабируемости требуются наборы тестовых данных. В данном отчёте описывается:
+\begin{itemize}
+    \item программный генератор, автоматически собирающий высокоуровневые графы операторов (OPDAG) на основе заданных структур подграфов и библиотеки реализаций (IDAG);
+    \item два эвристических алгоритма поиска расписания: поиск с запретами (TS) и метод имитации отжига (SA);
+    \item кодирование решения (перестановка операторов и вектор реализаций);
+    \item механизм двухэтапного оценивания решений (быстрая верхняя оценка и жадный декодер);
+    \item кэш пресолвера, позволяющий избежать повторного решения подзадач;
+    \item результаты запусков на сгенерированных примерах.
+\end{itemize}
+
+\section{Архитектура генератора}
+
+Генератор использует существующую библиотеку реализаций (IDAG), таблицы конвертаций форматов и справочник форматов, что гарантирует корректность и разрешимость сгенерированных графов.
+
+\subsection{Входные данные}
+Для работы генератору требуются следующие файлы в корневой директории:
+\begin{itemize}
+    \item \texttt{Operators Lib/} — папка с реализациями операторов (IDAG). Каждая подпапка содержит один или несколько CSV-файлов с различными реализациями.
+    \item \texttt{conversion.csv} — таблица допустимых конвертаций форматов (входной формат, выходной формат, форма тензора, задержка, устройство).
+    \item \texttt{formats.csv} — справочник форматов данных (привязка ID формата к типу памяти NPU, например, \texttt{f0} \(\rightarrow\) \texttt{UB}).
+    \item \texttt{generator\_settings.txt} — файл настроек.
+\end{itemize}
+
+\subsection{Выходные данные}
+После успешного запуска создаётся папка (по умолчанию \texttt{gen/}), содержащая:
+\begin{itemize}
+    \item \texttt{high-level-gen.csv} — сгенерированный OPDAG.
+    \item Копии \texttt{formats.csv} и \texttt{conversion.csv}.
+    \item Подпапку \texttt{Operators Lib/}, содержащую только те реализации, которые были использованы в графе.
+\end{itemize}
+Такая изоляция позволяет передать папку напрямую в CP-SAT решатель, избегая ошибок, связанных с наличием в библиотеке неиспользуемых операторов.
+
+\section{Файл настроек и структуры}
+
+\subsection{Формат файла}
+Первые строки задают глобальные параметры:
+\begin{lstlisting}
+seed: 42
+output: gen
+\end{lstlisting}
+Далее перечисляются структуры (каждая с новой строки). Выход предыдущей структуры становится входом для следующей.
+
+\subsection{Базовые структуры}
+В генераторе определены следующие базовые структуры, из которых собирается итоговый граф.
+
+\textbf{n-line}
+ — цепочка из \(n\) последовательных вершин. Пример такого графа приведён в папке \texttt{gen-line}.
+
+\textbf{n-k-barrel}
+ — структура, строящаяся по следующему алгоритму:
+\begin{enumerate}
+    \item Задать начальную вершину, создать \(k\) копий \texttt{n-line}.
+    \item Провести дуги от начальной вершины к первым вершинам построенных линий.
+    \item Свести концы линий с помощью бинарного дерева к одной вершине с бинарным входом.
+\end{enumerate}
+
+\textbf{k-m-p-net}
+ — структура, строящаяся по следующему алгоритму:
+\begin{enumerate}
+    \item Задать начальную вершину, создать \(k\) копий \texttt{p-line}.
+    \item Провести дуги от начальной вершины к первым вершинам построенных линий.
+    \item Повторить \(m\) раз:
+    \begin{itemize}
+        \item разбить линии на пары со сдвигом;
+        \item в каждой паре добавить бинарный оператор, который берёт текущие концы обеих линий; этот оператор становится новым концом только одной линии (хоста);
+        \item для другой линии (гостя) добавить унарный оператор в её текущий конец для сохранения баланса;
+        \item добавить \(p\) последовательных вершин в каждую линию;
+    \end{itemize}
+    \item Свести концы линий с помощью бинарного дерева к одной вершине с бинарным входом.
+\end{enumerate}
+
+\section{Алгоритм работы генератора}
+Генератор — это скрипт, который автоматически собирает высокоуровневый граф операторов (OPDAG) на основе заданной последовательности структур. Он использует доступные реализации операторов (IDAG) и правила конвертации форматов, чтобы гарантировать корректность всех соединений в графе.
+
+\subsection{Входы}
+Генератору требуются следующие файлы и папки в рабочей директории:
+\begin{itemize}
+    \item \texttt{Operators Lib/} — папка с подпапками для каждого типа оператора и формы. Каждая подпапка содержит один или несколько CSV-файлов, представляющих различные реализации (IDAG).
+    \item \texttt{conversion.csv} — таблица допустимых конвертаций форматов (входной формат, выходной формат, форма, задержка, EU).
+    \item \texttt{formats.csv} — отображение ID формата на тип памяти (например, \texttt{f0} \(\rightarrow\) \texttt{UB}).
+    \item \texttt{generator\_settings.txt} — файл настроек, описанный выше.
+\end{itemize}
+
+\subsection{Выходы}
+После успешного запуска генератор создаёт выходную папку (указанную в настройках, по умолчанию \texttt{gen/}), содержащую:
+\begin{itemize}
+    \item \texttt{high-level-gen.csv} — сгенерированный OPDAG в том же формате, что и входной \texttt{high-level.csv}.
+    \item \texttt{formats.csv} и \texttt{conversion.csv} — копии исходных файлов.
+    \item \texttt{Operators Lib/} — подмножество исходной библиотеки, содержащее только те папки операторов, которые реально используются в сгенерированном графе.
+\end{itemize}
+Эту изолированную папку можно передать напрямую в CP-SAT солвер, избегая ошибок из-за неиспользуемых операторов.
+
+\subsection{Ключевые особенности}
+\begin{itemize}
+    \item \textbf{Последовательная сборка:} структуры соединяются одна за другой. Выход предыдущей структуры становится входом для следующей.
+    \item \textbf{Совместимость форматов и форм:} перед добавлением оператора проверяется, может ли его входной формат быть соединён с текущим выходным форматом (напрямую или через конвертацию из \texttt{conversion.csv}). Также проверяется совместимость формы оператора с текущей формой тензора.
+    \item \textbf{Backtracking:} если структуру не удаётся построить с текущими случайными выборами (например, нет совместимого оператора или не может быть сформировано бинарное дерево), генератор прерывает попытку и начинает сборку заново с новыми случайными выборами. Это повторяется до максимального числа попыток (по умолчанию: 200).
+    \item \textbf{Случайный выбор:} среди всех допустимых кандидатов-операторов генератор выбирает один случайно. Это позволяет генерировать разнообразные графы даже с одинаковыми настройками структур (управляется через параметр \texttt{seed}).
+\end{itemize}
+
+\section{Общая схема решения задачи OSMA}
+Решаем в два этапа:
+\begin{enumerate}
+    \item \textbf{Препроцессинг (presolve):} для каждой реализации каждого оператора изолированно решается задача CP-SAT, если ранее это ещё не было сделано. Результат сохраняется в кэш \texttt{presolve\_cache.json}.
+    \item \textbf{Поиск расписания:} эвристический алгоритм ищет перестановку операторов и выбор реализаций, используя двухэтапное оценивание.
+\end{enumerate}
+
+\section{Препроцессинг и кэш}
+\label{sec:presolve}
+Для каждой реализации из библиотеки решается изолированная задача CP-SAT:
+\begin{itemize}
+    \item переменные: время начала и конца каждой инструкции;
+    \item ограничения: зависимости внутри IDAG, \texttt{NoOverlap} на каждом EU;
+    \item целевая функция: минимизация длительности выполнения IDAG.
+\end{itemize}
+Результат — оптимальная длительность реализации — сохраняется в JSON-файл \texttt{presolve\_cache.json} в формате:
+\begin{lstlisting}
+{
+  "MatMulRHS_16_128_128": {"0": 167, "1": 324, "2": 395, ...},
+  "LayerNorm_16_128": {"0": 902, "1": 777, ...},
+  ...
+}
+\end{lstlisting}
+Ключ — \texttt{<optype>\_<shape>}, значение — словарь \texttt{mode\_idx -> duration}.
+
+\section{Кодирование решения}
+\label{sec:encoding}
+Решение задачи в эвристических алгоритмах кодируется двумя компонентами:
+\begin{enumerate}
+    \item \textbf{Перестановка операторов} \(\pi = (\pi_1, \pi_2, \ldots, \pi_n)\) — линейное расширение частичного порядка, заданного OPDAG. Это порядок, в котором операторы рассматриваются при построении расписания жадным декодером.
+    \item \textbf{Вектор реализаций} \(m = (m_1, m_2, \ldots, m_n)\), где \(m_i\) — индекс выбранной реализации (fission, mode) для оператора \(\pi_i\).
+\end{enumerate}
+
+\textbf{Соображения выбора:}
+\begin{itemize}
+    \item \textbf{Перестановка} задаёт порядок операторов. Она всегда является топологическим порядком OPDAG (все зависимости соблюдены).
+    \item \textbf{Вектор реализаций} задаёт выбор конкретного IDAG для каждого оператора. От этого выбора зависят форматы, длительности и потребление памяти.
+    \item \textbf{Конверсии форматов} не входят в кодировку: они подбираются автоматически на этапе оценки (вспомогательной задачей CP-SAT или жадным декодером).
+\end{itemize}
+
+\textbf{Элементарные операции над решением:}
+\begin{itemize}
+    \item \textbf{swap} — поменять местами два оператора в перестановке (в пределах окна \texttt{window\_size}). Проверяется топологическая допустимость с помощью матрицы достижимости \texttt{reachable}.
+    \item \textbf{move} — переместить один оператор на место другого (в пределах окна). Также проверяется топологическая допустимость.
+    \item \textbf{change} — изменить реализацию одного оператора. Проверяется совместимость форматов с соседями с точностью до конвертации.
+\end{itemize}
+
+\textbf{Примечание:} при изменении перестановки (swap или move) реализации операторов фиксируются, и вспомогательная задача CP-SAT подбирает только конверсии. При изменении реализации (change) перестановка не меняется, и оценка выполняется инкрементально (только для затронутых рёбер).
+
+\section{Двухэтапное оценивание решений}
+\label{sec:two-stage}
+Оценка решения из построенной окрестности состоит из двух этапов.
+
+\subsection{Этап 1: быстрая верхняя оценка}
+Быстрая оценка вычисляется как сумма длительностей выбранных реализаций (из кэша пресолвера) плюс сумма длительностей необходимых конвертаций форматов. Эта оценка:
+\begin{itemize}
+    \item \textbf{является верхней границей}, так как предполагает последовательное выполнение всех операторов и конверсий;
+    \item вычисляется за \(O(N)\) операций;
+    \item используется для фильтрации соседей: из всей окрестности выбираются \texttt{TOP\_SIZE} лучших по этой оценке.
+\end{itemize}
+
+Для вычисления быстрой оценки для решений, полученных элементарными операциями swap и move, используется вспомогательная задача CP-SAT (\texttt{calculate\_upper\_bound}), которая:
+\begin{itemize}
+    \item выбирает реализации (если они не зафиксированы);
+    \item подбирает конверсии форматов на рёбрах;
+    \item минимизирует сумму длительностей реализаций и конверсий.
+\end{itemize}
+
+\subsection{Этап 2: жадный декодер}
+Для \texttt{TOP\_SIZE} лучших соседей запускается \textbf{жадный декодер} (\texttt{greedy\_decode}), который строит расписание с учётом:
+\begin{itemize}
+    \item зависимостей по данным между операторами;
+    \item занятости EU (CUBE, VECTOR, MTE1, MTE2, MTE3);
+    \item конверсий форматов (они ставятся на MTE2/MTE3);
+    \item внутренних зависимостей внутри IDAG.
+\end{itemize}
+
+Алгоритм жадного декодера:
+\begin{enumerate}
+    \item Инициализируются календари для каждого EU (списки занятых интервалов).
+    \item Операторы обходятся в порядке перестановки.
+    \item Для каждого оператора:
+    \begin{itemize}
+        \item вычисляется время готовности входов (с учётом конверсий);
+        \item инструкции IDAG расставляются на соответствующие EU с помощью функции \texttt{insert\_interval}, которая ищет первое свободное окно;
+        \item фиксируется время завершения оператора.
+    \end{itemize}
+    \item Makespan — максимальное время завершения среди всех операторов.
+\end{enumerate}
+
+Жадный декодер даёт makespan, который используется для выбора лучшего решения.
+
+\section{Эвристические алгоритмы}
+\label{sec:heuristics}
+В работе реализованы два эвристических алгоритма: \textbf{поиск с запретами} и \textbf{метод имитации отжига}. Оба работают с окрестностью текущего решения, которая формируется тремя типами элементарных операций: swap, move, change.
+
+\subsection{Tabu Search}
+\label{sec:tabu}
+Tabu Search — это локальный поиск с запретами, позволяющий выходить из локальных оптимумов.
+
+\textbf{Основные элементы:}
+\begin{itemize}
+    \item \textbf{Tabu-список} — словарь, где ключ — выполненная операция (например, \texttt{('swap', u, v)}), значение — номер итерации, до которой операция запрещена.
+    \item \textbf{Tenure} — длительность запрета (\texttt{TABU\_DURATION = 50}).
+    \item \textbf{Очистка} — устаревшие записи удаляются раз в итерацию.
+\end{itemize}
+
+\textbf{Алгоритм:}
+\begin{enumerate}
+    \item Сгенерировать окрестность (swap, move, change), исключая запрещённые операции.
+    \item Отсортировать соседей по быстрой верхней оценке, взять \texttt{TOP\_SIZE} лучших.
+    \item Оценить Top-K через жадный декодер, выбрать лучшего соседа.
+    \item Перейти к лучшему соседу всегда (даже если он хуже текущего) — это ключевое отличие Tabu от жадного спуска.
+    \item Добавить выполненную операцию в Tabu-список с истечением данного запрета через количество итераций \texttt{TABU\_DURATION}.
+    \item Обновить глобальное лучшее решение, если новый makespan лучше.
+\end{enumerate}
+
+\textbf{Параметры:}
+\begin{itemize}
+    \item \texttt{TABU\_DURATION = 50};
+    \item \texttt{SWAP\_NEIGHBOURHOOD\_SIZE = 10}, \texttt{MOVE\_NEIGHBOURHOOD\_SIZE = 10}, \texttt{CHANGE\_NEIGHBOURHOOD\_SIZE = 10};
+    \item \texttt{TOP\_SIZE = 15};
+    \item \texttt{window\_size = 15} для swap/move;
+    \item \texttt{max\_attempts\_mult = 25}.
+\end{itemize}
+
+\subsection{Simulated Annealing}
+\label{sec:sa}
+Simulated Annealing — это стохастический алгоритм, который с некоторой вероятностью принимает худшие решения, чтобы выйти из локальных оптимумов.
+
+\textbf{Основные элементы:}
+\begin{itemize}
+    \item \textbf{Температура} \(T\) — параметр, управляющий вероятностью принятия худших решений.
+    \item \textbf{Охлаждение} — \(T\) умножается на \texttt{COOLING\_RATE} на каждой итерации.
+    \item \textbf{Критерий принятия} — худшее решение принимается с вероятностью \(\exp(-\Delta / T)\), где \(\Delta = \text{new} - \text{current} > 0\).
+\end{itemize}
+
+\textbf{Алгоритм:}
+\begin{enumerate}
+    \item Инициализировать \(T = T_{\text{start}}\).
+    \item Сгенерировать окрестность, взять Top-K по быстрой оценке.
+    \item Оценить Top-K через жадный декодер, выбрать лучшего соседа.
+    \item Вычислить \(\Delta = \text{best\_makespan} - \text{current\_makespan}\).
+    \item Если \(\Delta < 0\) — принять всегда.
+    \item Если \(\Delta \geq 0\) — принять с вероятностью \(\exp(-\Delta / T)\).
+    \item Умножить \(T\) на \texttt{COOLING\_RATE}.
+    \item Остановиться, когда \(T \leq T_{\text{end}}\) или истекло время.
+\end{enumerate}
+
+\textbf{Параметры:}
+\begin{itemize}
+    \item \texttt{T\_START = 250.0};
+    \item \texttt{T\_END = 0.15};
+    \item \texttt{COOLING\_RATE = 0.985};
+    \item \texttt{SWAP\_NEIGHBOURHOOD\_SIZE = 10}, \texttt{MOVE\_NEIGHBOURHOOD\_SIZE = 10}, \texttt{CHANGE\_NEIGHBOURHOOD\_SIZE = 10};
+    \item \texttt{TOP\_SIZE = 15};
+    \item \texttt{window\_size = 15} для swap/move.
+\end{itemize}
+
+\section{Параметры программ}
+\label{sec:params}
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Параметр} & \textbf{Tabu Search} & \textbf{Simulated Annealing} \\
+\hline
+\texttt{time\_limit} & 300 с & 300 с \\
+\hline
+\texttt{SWAP\_NEIGHBOURHOOD\_SIZE} & 10 & 10 \\
+\hline
+\texttt{MOVE\_NEIGHBOURHOOD\_SIZE} & 10 & 10 \\
+\hline
+\texttt{CHANGE\_NEIGHBOURHOOD\_SIZE} & 10 & 10 \\
+\hline
+\texttt{TOP\_SIZE} & 15 & 15 \\
+\hline
+\texttt{window\_size} & 15 & 15 \\
+\hline
+\texttt{max\_attempts\_mult} & 25 & 25 \\
+\hline
+\texttt{TABU\_DURATION} & 50 & --- \\
+\hline
+\texttt{T\_START} & --- & 250.0 \\
+\hline
+\texttt{T\_END} & --- & 0.15 \\
+\hline
+\texttt{COOLING\_RATE} & --- & 0.985 \\
+\hline
+\end{tabular}
+\caption{Параметры эвристических алгоритмов}
+\label{tab:params}
+\end{table}
+
+\section{Результаты запусков}
+\label{sec:results}
+В таблице~\ref{tab:results} приведено сравнение результатов CP-SAT на сгенерированных примерах.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}m{3.4cm}|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{2.5cm}|>{\centering\arraybackslash}m{2.5cm}|>{\centering\arraybackslash}m{2.5cm}|}
+\hline
+\textbf{пример} & 
+\textbf{кол-во вершин} &
+\textbf{\makecell{makespan\\CP-SAT,\\20 мин.}} & 
+\textbf{\makecell{makespan\\CP-SAT,\\5 мин.}} & 
+\textbf{\makecell{статус\\CP-SAT,\\20 мин.}} \\
+\hline
+gen\_5-4 & 23 & 6436 & 6436 & FEASIBLE \\
+\hline
+gen\_2-3\_2-3\_2-3 & 24 & 3859 & 3859 & FEASIBLE \\
+\hline
+gen\_3-2\_3-2\_3-2 & 21 & 5597 & 5597 & OPTIMAL \\
+\hline
+gen\_3-3\_2-2\_2-3\_3 & 39 & 13366 & 14361 & FEASIBLE \\
+\hline
+gen\_4-2-2\_2\_2-2 & 42 & 9343 & 10527 & FEASIBLE \\
+\hline
+\end{tabular}
+\caption{Сравнение результатов CP-SAT при ограничении 20 минут и 5 минут.}
+\label{tab:results}
+\end{table}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|>{\raggedright\arraybackslash}m{3.4cm}|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{2.5cm}|>{\centering\arraybackslash}m{2.5cm}|>{\centering\arraybackslash}m{2.5cm}|}
+\hline
+\textbf{пример} & 
+\textbf{кол-во вершин} &
+\textbf{\makecell{makespan\\CP-SAT}} & 
+\textbf{\makecell{makespan\\TS}} & 
+\textbf{\makecell{makespan\\SA}} \\
+\hline
+gen\_5-4 & 23 & 6436 & 7169 & 7219 \\
+\hline
+gen\_2-3\_2-3\_2-3 & 24 & 3859 & 4027 & 4242 \\
+\hline
+gen\_3-2\_3-2\_3-2 & 21 & 5597 & 5749 & 5749 \\
+\hline
+gen\_3-3\_2-2\_2-3\_3 & 39 & 14361 & 13542 & 14069 \\
+\hline
+gen\_4-2-2\_2\_2-2 & 42 & 10527 & 10706 & 10718 \\
+\hline
+\end{tabular}
+\caption{Сравнение результатов с временным ограничением 5 минут трёх подходов:\\ CP-SAT и эвристик поиск с запретами (TS), метод имитации отжига (TS).}
+\label{tab:results-ts-sa}
+\end{table}
+
+\section{Графики траекторий}
+\label{sec:trajectories}
+В этом разделе представлены траектории решения двух эвристических алгоритмов для рассмотренных примеров при ограничении на время работы в размере 5 минут.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_5-4_TS_trajectory.png}
+\caption{Tabu Search}
+\label{fig:ts_traj}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_5-4_SA_trajectory.png}
+\caption{Simulated Annealing}
+\label{fig:sa_traj}
+\end{subfigure}
+\caption{Траектории изменения makespan на примере \texttt{gen\_5-4}}
+\label{fig:traj}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_2-3_2-3_2-3_TS_trajectory.png}
+\caption{Tabu Search}
+\label{fig:ts_2-3}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_2-3_2-3_2-3_SA_trajectory.png}
+\caption{Simulated Annealing}
+\label{fig:sa_2-3}
+\end{subfigure}
+\caption{Траектории изменения makespan на примере \texttt{gen\_2-3\_2-3\_2-3}}
+\label{fig:traj_2-3}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_3-2_3-2_3-2_TS_trajectory.png}
+\caption{Tabu Search}
+\label{fig:ts_3-2}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_3-2_3-2_3-2_SA_trajectory.png}
+\caption{Simulated Annealing}
+\label{fig:sa_3-2}
+\end{subfigure}
+\caption{Траектории изменения makespan на примере \texttt{gen\_3-2\_3-2\_3-2}}
+\label{fig:traj_3-2}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_3-3_2-2-2_3-3_TS_trajectory.png}
+\caption{Tabu Search}
+\label{fig:ts_3-3}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_3-3_2-2-2_3-3_SA_trajectory.png}
+\caption{Simulated Annealing}
+\label{fig:sa_3-3}
+\end{subfigure}
+\caption{Траектории изменения makespan на примере \texttt{gen\_3-3\_2-2-2\_3-3}}
+\label{fig:traj_3-3}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_4-2-2_2_2-2_TS_trajectory.png}
+\caption{Tabu Search}
+\label{fig:ts_4-2}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{gen_4-2-2_2_2-2_SA_trajectory.png}
+\caption{Simulated Annealing}
+\label{fig:sa_4-2}
+\end{subfigure}
+\caption{Траектории изменения makespan на примере \texttt{gen\_4-2-2\_2\_2-2}}
+\label{fig:traj_4-2}
+\end{figure}
+
+\clearpage
+
+\section{Заключение}
+Разработанный генератор позволяет создавать синтетические тестовые графы (OPDAG) на основе реальных библиотек реализаций. Решение задачи с использованием траекторных методов показывает, что созданные синтетические примеры имеют в пространстве решений обширные плато. Из-за их наличия траекторные методы не имеют значительных возможностей для ориентации по пространству в направлении оптимального решения. На достаточно больших примерах эвристики обходят по значению целевой функции CP-SAT решатель. Среди рассмотренных эвристик поиск с запретами может быть выделен как более перспективный.
+
+\end{document}
