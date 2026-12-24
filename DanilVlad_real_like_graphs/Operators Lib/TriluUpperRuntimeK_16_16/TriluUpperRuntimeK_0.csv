@@ -1,0 +1,31 @@
+inputs
+id,label,shape,format
+i0,X_fp16,[16 16],f5
+
+parameters
+id,label,shape
+p0,k_runtime_scalar_int64,[1]
+
+output
+id,label,shape,format
+out,Y_fp16,[16 16],f5
+
+nodes
+id,label,EU,latency
+n0,DataCopy_GM_UB_work,MTE2,78
+n1,Compute_discard_row_bitmasks_from_k,SCALAR,264
+n2,Duplicate_zero_masked_nonempty_rows_API,VEC,176
+n3,DataCopy_UB_GM,MTE3,78
+
+edges
+src,dst
+i0,n0
+p0,n1
+n0,n2
+n1,n2
+n2,n3
+n3,out
+
+temp_buffers
+UB,L0A,L0B,L0C
+256,0,0,0

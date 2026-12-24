@@ -1,0 +1,82 @@
+inputs
+id,label,shape
+x000,module_input,[16 128]
+
+parameters
+id,label,shape
+p0,W,[128 128]
+p1,W,[128 128]
+p2,W,[128 128]
+p3,W,[128 128]
+p4,W,[128 128]
+p5,W,[128 128]
+p6,W,[128 128]
+p7,W,[128 128]
+p8,b,[128]
+p9,b,[128]
+p10,b,[128]
+p11,b,[128]
+p12,b,[128]
+p13,b,[128]
+p14,b,[128]
+p15,b,[128]
+
+nodes
+id,optype,label,shape,shape_out
+b000,MatMulRHS,boundary:module_input,[16 128 128],[16 128]
+n00000,MatMulRHS,inception3a.branch1.conv,[16 128 128],[16 128]
+n00001,ReLU,inception3a.branch1.relu,[16 128],[16 128]
+n00002,MatMulRHS,inception3a.branch3.reduce.conv,[16 128 128],[16 128]
+n00003,ReLU,inception3a.branch3.reduce.relu,[16 128],[16 128]
+n00004,MatMulRHS,inception3a.branch3.spatial.conv,[16 128 128],[16 128]
+n00005,ReLU,inception3a.branch3.spatial.relu,[16 128],[16 128]
+n00006,MatMulRHS,inception3a.branch5.reduce.conv,[16 128 128],[16 128]
+n00007,ReLU,inception3a.branch5.reduce.relu,[16 128],[16 128]
+n00008,MatMulRHS,inception3a.branch5.spatial.conv,[16 128 128],[16 128]
+n00009,ReLU,inception3a.branch5.spatial.relu,[16 128],[16 128]
+n00010,MatMulRHS,inception3a.pool,[16 128 128],[16 128]
+n00011,MatMulRHS,inception3a.pool_projection.conv,[16 128 128],[16 128]
+n00012,ReLU,inception3a.pool_projection.relu,[16 128],[16 128]
+n00013_000,Add,inception3a.concat,[16 128],[16 128]
+n00013_001,Add,inception3a.concat,[16 128],[16 128]
+n00013_002,Add,inception3a.concat,[16 128],[16 128]
+
+edges
+src,dst
+x000,b000
+p0,b000
+p8,b000
+b000,n00000
+p1,n00000
+p9,n00000
+n00000,n00001
+b000,n00002
+p2,n00002
+p10,n00002
+n00002,n00003
+n00003,n00004
+p3,n00004
+p11,n00004
+n00004,n00005
+b000,n00006
+p4,n00006
+p12,n00006
+n00006,n00007
+n00007,n00008
+p5,n00008
+p13,n00008
+n00008,n00009
+b000,n00010
+p6,n00010
+p14,n00010
+n00010,n00011
+p7,n00011
+p15,n00011
+n00011,n00012
+n00001,n00013_000
+n00005,n00013_000
+n00009,n00013_001
+n00012,n00013_001
+n00013_000,n00013_002
+n00013_001,n00013_002
+n00013_002,__OUT__

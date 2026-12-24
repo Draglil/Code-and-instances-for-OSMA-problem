@@ -1,0 +1,388 @@
+inputs
+id,label,shape
+x000,hidden,[16 128]
+
+parameters
+id,label,shape
+p0,W,[128 128]
+p1,W,[128 128]
+p2,W,[128 128]
+p3,W,[128 128]
+p4,W,[128 128]
+p5,W,[128 128]
+p6,W,[128 128]
+p7,W,[128 128]
+p8,W,[128 128]
+p9,W,[128 128]
+p10,W,[128 128]
+p11,W,[128 128]
+p12,W,[128 128]
+p13,W,[128 128]
+p14,W,[128 128]
+p15,W,[128 128]
+p16,W,[128 128]
+p17,W,[128 128]
+p18,W,[128 128]
+p19,W,[128 128]
+p20,W,[128 128]
+p21,W,[128 128]
+p22,W,[128 128]
+p23,W,[128 128]
+p24,W,[128 128]
+p25,W,[128 128]
+p26,W,[128 128]
+p27,W,[128 128]
+p28,W,[128 128]
+p29,W,[128 128]
+p30,W,[128 128]
+p31,W,[128 128]
+p32,W,[128 128]
+p33,W,[128 128]
+p34,W,[128 128]
+p35,W,[128 128]
+p36,W,[128 128]
+p37,W,[128 128]
+p38,W,[128 128]
+p39,W,[128 128]
+p40,W,[128 128]
+p41,W,[128 128]
+p42,W,[128 128]
+p43,W,[128 128]
+p44,W,[128 128]
+p45,W,[128 128]
+p46,W,[128 128]
+p47,W,[128 128]
+p48,W,[128 128]
+p49,b,[128]
+p50,b,[128]
+p51,b,[128]
+p52,b,[128]
+p53,b,[128]
+p54,b,[128]
+p55,b,[128]
+p56,b,[128]
+p57,b,[128]
+p58,b,[128]
+p59,b,[128]
+p60,b,[128]
+p61,b,[128]
+p62,b,[128]
+p63,b,[128]
+p64,b,[128]
+p65,b,[128]
+p66,b,[128]
+p67,b,[128]
+p68,b,[128]
+p69,b,[128]
+p70,b,[128]
+p71,b,[128]
+p72,b,[128]
+p73,b,[128]
+p74,b,[128]
+p75,b,[128]
+p76,b,[128]
+p77,b,[128]
+p78,b,[128]
+p79,b,[128]
+p80,b,[128]
+p81,b,[128]
+p82,b,[128]
+p83,b,[128]
+p84,b,[128]
+p85,b,[128]
+p86,b,[128]
+p87,b,[128]
+p88,b,[128]
+p89,b,[128]
+p90,b,[128]
+p91,b,[128]
+p92,b,[128]
+p93,b,[128]
+p94,b,[128]
+p95,b,[128]
+p96,b,[128]
+p97,b,[128]
+
+nodes
+id,optype,label,shape,shape_out
+b000,MatMulRHS,boundary:hidden,[16 128 128],[16 128]
+n00000,MatMulRHS,block1.attention.norm,[16 128 128],[16 128]
+n00001,MatMulRHS,block1.attention.q,[16 128 128],[16 128]
+n00002,MatMulRHS,block1.attention.k,[16 128 128],[16 128]
+n00003,MatMulRHS,block1.attention.v,[16 128 128],[16 128]
+n00004,MatMulRHS,block1.attention.rotary_q,[16 128 128],[16 128]
+n00005,MatMulRHS,block1.attention.rotary_k,[16 128 128],[16 128]
+n00006,MatMulRHS,block1.attention.key_transpose,[16 128 128],[16 128]
+n00007_000,Add,block1.attention.scores,[16 128],[16 128]
+n00008,MatMulRHS,block1.attention.scale,[16 128 128],[16 128]
+n00009,MatMulRHS,block1.attention.mask,[16 128 128],[16 128]
+n00010,MatMulRHS,block1.attention.probabilities,[16 128 128],[16 128]
+n00011_000,Add,block1.attention.context,[16 128],[16 128]
+n00012,MatMulRHS,block1.attention.head_concat,[16 128 128],[16 128]
+n00013,MatMulRHS,block1.attention.out,[16 128 128],[16 128]
+n00014_000,Add,block1.attention.residual,[16 128],[16 128]
+n00015,MatMulRHS,block1.moe.norm,[16 128 128],[16 128]
+n00016,MatMulRHS,block1.moe.router,[16 128 128],[16 128]
+n00017,MatMulRHS,block1.moe.router_softmax,[16 128 128],[16 128]
+n00018,MatMulRHS,block1.moe.expert1.w1,[16 128 128],[16 128]
+n00019,MatMulRHS,block1.moe.expert1.w3,[16 128 128],[16 128]
+n00020,MatMulRHS,block1.moe.expert1.silu,[16 128 128],[16 128]
+n00021_000,Add,block1.moe.expert1.gate_product,[16 128],[16 128]
+n00022,MatMulRHS,block1.moe.expert1.w2,[16 128 128],[16 128]
+n00023_000,Add,block1.moe.expert1.weight,[16 128],[16 128]
+n00024,MatMulRHS,block1.moe.expert2.w1,[16 128 128],[16 128]
+n00025,MatMulRHS,block1.moe.expert2.w3,[16 128 128],[16 128]
+n00026,MatMulRHS,block1.moe.expert2.silu,[16 128 128],[16 128]
+n00027_000,Add,block1.moe.expert2.gate_product,[16 128],[16 128]
+n00028,MatMulRHS,block1.moe.expert2.w2,[16 128 128],[16 128]
+n00029_000,Add,block1.moe.expert2.weight,[16 128],[16 128]
+n00030,MatMulRHS,block1.moe.expert3.w1,[16 128 128],[16 128]
+n00031,MatMulRHS,block1.moe.expert3.w3,[16 128 128],[16 128]
+n00032,MatMulRHS,block1.moe.expert3.silu,[16 128 128],[16 128]
+n00033_000,Add,block1.moe.expert3.gate_product,[16 128],[16 128]
+n00034,MatMulRHS,block1.moe.expert3.w2,[16 128 128],[16 128]
+n00035_000,Add,block1.moe.expert3.weight,[16 128],[16 128]
+n00036,MatMulRHS,block1.moe.expert4.w1,[16 128 128],[16 128]
+n00037,MatMulRHS,block1.moe.expert4.w3,[16 128 128],[16 128]
+n00038,MatMulRHS,block1.moe.expert4.silu,[16 128 128],[16 128]
+n00039_000,Add,block1.moe.expert4.gate_product,[16 128],[16 128]
+n00040,MatMulRHS,block1.moe.expert4.w2,[16 128 128],[16 128]
+n00041_000,Add,block1.moe.expert4.weight,[16 128],[16 128]
+n00042,MatMulRHS,block1.moe.expert5.w1,[16 128 128],[16 128]
+n00043,MatMulRHS,block1.moe.expert5.w3,[16 128 128],[16 128]
+n00044,MatMulRHS,block1.moe.expert5.silu,[16 128 128],[16 128]
+n00045_000,Add,block1.moe.expert5.gate_product,[16 128],[16 128]
+n00046,MatMulRHS,block1.moe.expert5.w2,[16 128 128],[16 128]
+n00047_000,Add,block1.moe.expert5.weight,[16 128],[16 128]
+n00048,MatMulRHS,block1.moe.expert6.w1,[16 128 128],[16 128]
+n00049,MatMulRHS,block1.moe.expert6.w3,[16 128 128],[16 128]
+n00050,MatMulRHS,block1.moe.expert6.silu,[16 128 128],[16 128]
+n00051_000,Add,block1.moe.expert6.gate_product,[16 128],[16 128]
+n00052,MatMulRHS,block1.moe.expert6.w2,[16 128 128],[16 128]
+n00053_000,Add,block1.moe.expert6.weight,[16 128],[16 128]
+n00054,MatMulRHS,block1.moe.expert7.w1,[16 128 128],[16 128]
+n00055,MatMulRHS,block1.moe.expert7.w3,[16 128 128],[16 128]
+n00056,MatMulRHS,block1.moe.expert7.silu,[16 128 128],[16 128]
+n00057_000,Add,block1.moe.expert7.gate_product,[16 128],[16 128]
+n00058,MatMulRHS,block1.moe.expert7.w2,[16 128 128],[16 128]
+n00059_000,Add,block1.moe.expert7.weight,[16 128],[16 128]
+n00060,MatMulRHS,block1.moe.expert8.w1,[16 128 128],[16 128]
+n00061,MatMulRHS,block1.moe.expert8.w3,[16 128 128],[16 128]
+n00062,MatMulRHS,block1.moe.expert8.silu,[16 128 128],[16 128]
+n00063_000,Add,block1.moe.expert8.gate_product,[16 128],[16 128]
+n00064,MatMulRHS,block1.moe.expert8.w2,[16 128 128],[16 128]
+n00065_000,Add,block1.moe.expert8.weight,[16 128],[16 128]
+n00066_000,Add,block1.moe.combine,[16 128],[16 128]
+n00066_001,Add,block1.moe.combine,[16 128],[16 128]
+n00066_002,Add,block1.moe.combine,[16 128],[16 128]
+n00066_003,Add,block1.moe.combine,[16 128],[16 128]
+n00066_004,Add,block1.moe.combine,[16 128],[16 128]
+n00066_005,Add,block1.moe.combine,[16 128],[16 128]
+n00066_006,Add,block1.moe.combine,[16 128],[16 128]
+n00067_000,Add,block1.moe.residual,[16 128],[16 128]
+n00068,MatMulRHS,final_norm,[16 128 128],[16 128]
+
+edges
+src,dst
+x000,b000
+p0,b000
+p49,b000
+b000,n00000
+p1,n00000
+p50,n00000
+n00000,n00001
+p2,n00001
+p51,n00001
+n00000,n00002
+p3,n00002
+p52,n00002
+n00000,n00003
+p4,n00003
+p53,n00003
+n00001,n00004
+p5,n00004
+p54,n00004
+n00002,n00005
+p6,n00005
+p55,n00005
+n00005,n00006
+p7,n00006
+p56,n00006
+n00004,n00007_000
+n00006,n00007_000
+n00007_000,n00008
+p8,n00008
+p57,n00008
+n00008,n00009
+p9,n00009
+p58,n00009
+n00009,n00010
+p10,n00010
+p59,n00010
+n00010,n00011_000
+n00003,n00011_000
+n00011_000,n00012
+p11,n00012
+p60,n00012
+n00012,n00013
+p12,n00013
+p61,n00013
+b000,n00014_000
+n00013,n00014_000
+n00014_000,n00015
+p13,n00015
+p62,n00015
+n00015,n00016
+p14,n00016
+p63,n00016
+n00016,n00017
+p15,n00017
+p64,n00017
+n00015,n00018
+p16,n00018
+p65,n00018
+n00015,n00019
+p17,n00019
+p66,n00019
+n00018,n00020
+p18,n00020
+p67,n00020
+n00020,n00021_000
+n00019,n00021_000
+n00021_000,n00022
+p19,n00022
+p68,n00022
+n00022,n00023_000
+n00017,n00023_000
+n00015,n00024
+p20,n00024
+p69,n00024
+n00015,n00025
+p21,n00025
+p70,n00025
+n00024,n00026
+p22,n00026
+p71,n00026
+n00026,n00027_000
+n00025,n00027_000
+n00027_000,n00028
+p23,n00028
+p72,n00028
+n00028,n00029_000
+n00017,n00029_000
+n00015,n00030
+p24,n00030
+p73,n00030
+n00015,n00031
+p25,n00031
+p74,n00031
+n00030,n00032
+p26,n00032
+p75,n00032
+n00032,n00033_000
+n00031,n00033_000
+n00033_000,n00034
+p27,n00034
+p76,n00034
+n00034,n00035_000
+n00017,n00035_000
+n00015,n00036
+p28,n00036
+p77,n00036
+n00015,n00037
+p29,n00037
+p78,n00037
+n00036,n00038
+p30,n00038
+p79,n00038
+n00038,n00039_000
+n00037,n00039_000
+n00039_000,n00040
+p31,n00040
+p80,n00040
+n00040,n00041_000
+n00017,n00041_000
+n00015,n00042
+p32,n00042
+p81,n00042
+n00015,n00043
+p33,n00043
+p82,n00043
+n00042,n00044
+p34,n00044
+p83,n00044
+n00044,n00045_000
+n00043,n00045_000
+n00045_000,n00046
+p35,n00046
+p84,n00046
+n00046,n00047_000
+n00017,n00047_000
+n00015,n00048
+p36,n00048
+p85,n00048
+n00015,n00049
+p37,n00049
+p86,n00049
+n00048,n00050
+p38,n00050
+p87,n00050
+n00050,n00051_000
+n00049,n00051_000
+n00051_000,n00052
+p39,n00052
+p88,n00052
+n00052,n00053_000
+n00017,n00053_000
+n00015,n00054
+p40,n00054
+p89,n00054
+n00015,n00055
+p41,n00055
+p90,n00055
+n00054,n00056
+p42,n00056
+p91,n00056
+n00056,n00057_000
+n00055,n00057_000
+n00057_000,n00058
+p43,n00058
+p92,n00058
+n00058,n00059_000
+n00017,n00059_000
+n00015,n00060
+p44,n00060
+p93,n00060
+n00015,n00061
+p45,n00061
+p94,n00061
+n00060,n00062
+p46,n00062
+p95,n00062
+n00062,n00063_000
+n00061,n00063_000
+n00063_000,n00064
+p47,n00064
+p96,n00064
+n00064,n00065_000
+n00017,n00065_000
+n00023_000,n00066_000
+n00029_000,n00066_000
+n00035_000,n00066_001
+n00041_000,n00066_001
+n00047_000,n00066_002
+n00053_000,n00066_002
+n00059_000,n00066_003
+n00065_000,n00066_003
+n00066_000,n00066_004
+n00066_001,n00066_004
+n00066_002,n00066_005
+n00066_003,n00066_005
+n00066_004,n00066_006
+n00066_005,n00066_006
+n00014_000,n00067_000
+n00066_006,n00067_000
+n00067_000,n00068
+p48,n00068
+p97,n00068
+n00068,__OUT__

@@ -1,0 +1,31 @@
+inputs
+id,label,shape,format
+i0,W,[16 128],f2
+i1,X,[64 16],f3
+
+parameters
+id,label,shape
+
+output
+id,label,shape,format
+out,Output,[16 128],f1
+
+nodes
+id,label,EU,latency
+n0,DataCopy_8,MTE1,47
+n1,DataCopy_1,MTE1,23
+n2,mmad_x4,CUBE,72
+n3,DataCopy_5,VEC,16
+
+edges
+src,dst
+i0,n0
+i1,n1
+n0,n2
+n1,n2
+n2,n3
+n3,out
+
+temp_buffers
+UB,L0A,L0B,L0C
+512,256,512,512

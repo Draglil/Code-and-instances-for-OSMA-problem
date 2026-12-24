@@ -1,0 +1,229 @@
+inputs
+id,label,shape
+x000,image,[16 128]
+
+parameters
+id,label,shape
+p0,W,[128 128]
+p1,W,[128 128]
+p2,W,[128 128]
+p3,W,[128 128]
+p4,W,[128 128]
+p5,W,[128 128]
+p6,W,[128 128]
+p7,W,[128 128]
+p8,W,[128 128]
+p9,W,[128 128]
+p10,W,[128 128]
+p11,W,[128 128]
+p12,W,[128 128]
+p13,W,[128 128]
+p14,W,[128 128]
+p15,W,[128 128]
+p16,W,[128 128]
+p17,W,[128 128]
+p18,W,[128 128]
+p19,W,[128 128]
+p20,W,[128 128]
+p21,W,[128 128]
+p22,W,[128 128]
+p23,W,[128 128]
+p24,W,[128 128]
+p25,W,[128 128]
+p26,W,[128 128]
+p27,W,[128 128]
+p28,b,[128]
+p29,b,[128]
+p30,b,[128]
+p31,b,[128]
+p32,b,[128]
+p33,b,[128]
+p34,b,[128]
+p35,b,[128]
+p36,b,[128]
+p37,b,[128]
+p38,b,[128]
+p39,b,[128]
+p40,b,[128]
+p41,b,[128]
+p42,b,[128]
+p43,b,[128]
+p44,b,[128]
+p45,b,[128]
+p46,b,[128]
+p47,b,[128]
+p48,b,[128]
+p49,b,[128]
+p50,b,[128]
+p51,b,[128]
+p52,b,[128]
+p53,b,[128]
+p54,b,[128]
+p55,b,[128]
+
+nodes
+id,optype,label,shape,shape_out
+b000,MatMulRHS,boundary:image,[16 128 128],[16 128]
+n00000,MatMulRHS,encoder0.first.conv,[16 128 128],[16 128]
+n00001,ReLU,encoder0.first.relu,[16 128],[16 128]
+n00002,MatMulRHS,encoder0.second.conv,[16 128 128],[16 128]
+n00003,ReLU,encoder0.second.relu,[16 128],[16 128]
+n00004,MatMulRHS,encoder0.pool,[16 128 128],[16 128]
+n00005,MatMulRHS,encoder1.first.conv,[16 128 128],[16 128]
+n00006,ReLU,encoder1.first.relu,[16 128],[16 128]
+n00007,MatMulRHS,encoder1.second.conv,[16 128 128],[16 128]
+n00008,ReLU,encoder1.second.relu,[16 128],[16 128]
+n00009,MatMulRHS,encoder1.pool,[16 128 128],[16 128]
+n00010,MatMulRHS,encoder2.first.conv,[16 128 128],[16 128]
+n00011,ReLU,encoder2.first.relu,[16 128],[16 128]
+n00012,MatMulRHS,encoder2.second.conv,[16 128 128],[16 128]
+n00013,ReLU,encoder2.second.relu,[16 128],[16 128]
+n00014,MatMulRHS,encoder2.pool,[16 128 128],[16 128]
+n00015,MatMulRHS,encoder3.first.conv,[16 128 128],[16 128]
+n00016,ReLU,encoder3.first.relu,[16 128],[16 128]
+n00017,MatMulRHS,encoder3.second.conv,[16 128 128],[16 128]
+n00018,ReLU,encoder3.second.relu,[16 128],[16 128]
+n00019,MatMulRHS,encoder3.pool,[16 128 128],[16 128]
+n00020,MatMulRHS,encoder4.first.conv,[16 128 128],[16 128]
+n00021,ReLU,encoder4.first.relu,[16 128],[16 128]
+n00022,MatMulRHS,encoder4.second.conv,[16 128 128],[16 128]
+n00023,ReLU,encoder4.second.relu,[16 128],[16 128]
+n00024,MatMulRHS,decoder3.upconv,[16 128 128],[16 128]
+n00025_000,Add,decoder3.concat,[16 128],[16 128]
+n00026,MatMulRHS,decoder3.first.conv,[16 128 128],[16 128]
+n00027,ReLU,decoder3.first.relu,[16 128],[16 128]
+n00028,MatMulRHS,decoder3.second.conv,[16 128 128],[16 128]
+n00029,ReLU,decoder3.second.relu,[16 128],[16 128]
+n00030,MatMulRHS,decoder2.upconv,[16 128 128],[16 128]
+n00031_000,Add,decoder2.concat,[16 128],[16 128]
+n00032,MatMulRHS,decoder2.first.conv,[16 128 128],[16 128]
+n00033,ReLU,decoder2.first.relu,[16 128],[16 128]
+n00034,MatMulRHS,decoder2.second.conv,[16 128 128],[16 128]
+n00035,ReLU,decoder2.second.relu,[16 128],[16 128]
+n00036,MatMulRHS,decoder1.upconv,[16 128 128],[16 128]
+n00037_000,Add,decoder1.concat,[16 128],[16 128]
+n00038,MatMulRHS,decoder1.first.conv,[16 128 128],[16 128]
+n00039,ReLU,decoder1.first.relu,[16 128],[16 128]
+n00040,MatMulRHS,decoder1.second.conv,[16 128 128],[16 128]
+n00041,ReLU,decoder1.second.relu,[16 128],[16 128]
+n00042,MatMulRHS,decoder0.upconv,[16 128 128],[16 128]
+n00043_000,Add,decoder0.concat,[16 128],[16 128]
+n00044,MatMulRHS,decoder0.first.conv,[16 128 128],[16 128]
+n00045,ReLU,decoder0.first.relu,[16 128],[16 128]
+n00046,MatMulRHS,decoder0.second.conv,[16 128 128],[16 128]
+n00047,ReLU,decoder0.second.relu,[16 128],[16 128]
+n00048,MatMulRHS,head.logits,[16 128 128],[16 128]
+
+edges
+src,dst
+x000,b000
+p0,b000
+p28,b000
+b000,n00000
+p1,n00000
+p29,n00000
+n00000,n00001
+n00001,n00002
+p2,n00002
+p30,n00002
+n00002,n00003
+n00003,n00004
+p3,n00004
+p31,n00004
+n00004,n00005
+p4,n00005
+p32,n00005
+n00005,n00006
+n00006,n00007
+p5,n00007
+p33,n00007
+n00007,n00008
+n00008,n00009
+p6,n00009
+p34,n00009
+n00009,n00010
+p7,n00010
+p35,n00010
+n00010,n00011
+n00011,n00012
+p8,n00012
+p36,n00012
+n00012,n00013
+n00013,n00014
+p9,n00014
+p37,n00014
+n00014,n00015
+p10,n00015
+p38,n00015
+n00015,n00016
+n00016,n00017
+p11,n00017
+p39,n00017
+n00017,n00018
+n00018,n00019
+p12,n00019
+p40,n00019
+n00019,n00020
+p13,n00020
+p41,n00020
+n00020,n00021
+n00021,n00022
+p14,n00022
+p42,n00022
+n00022,n00023
+n00023,n00024
+p15,n00024
+p43,n00024
+n00018,n00025_000
+n00024,n00025_000
+n00025_000,n00026
+p16,n00026
+p44,n00026
+n00026,n00027
+n00027,n00028
+p17,n00028
+p45,n00028
+n00028,n00029
+n00029,n00030
+p18,n00030
+p46,n00030
+n00013,n00031_000
+n00030,n00031_000
+n00031_000,n00032
+p19,n00032
+p47,n00032
+n00032,n00033
+n00033,n00034
+p20,n00034
+p48,n00034
+n00034,n00035
+n00035,n00036
+p21,n00036
+p49,n00036
+n00008,n00037_000
+n00036,n00037_000
+n00037_000,n00038
+p22,n00038
+p50,n00038
+n00038,n00039
+n00039,n00040
+p23,n00040
+p51,n00040
+n00040,n00041
+n00041,n00042
+p24,n00042
+p52,n00042
+n00003,n00043_000
+n00042,n00043_000
+n00043_000,n00044
+p25,n00044
+p53,n00044
+n00044,n00045
+n00045,n00046
+p26,n00046
+p54,n00046
+n00046,n00047
+n00047,n00048
+p27,n00048
+p55,n00048
+n00048,__OUT__

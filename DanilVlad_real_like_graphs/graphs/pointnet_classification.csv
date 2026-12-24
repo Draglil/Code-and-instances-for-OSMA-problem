@@ -1,0 +1,299 @@
+inputs
+id,label,shape
+x000,points,[16 128]
+
+parameters
+id,label,shape
+p0,W,[128 128]
+p1,W,[128 128]
+p2,W,[128 128]
+p3,W,[128 128]
+p4,W,[128 128]
+p5,W,[128 128]
+p6,W,[128 128]
+p7,W,[128 128]
+p8,W,[128 128]
+p9,W,[128 128]
+p10,W,[128 128]
+p11,W,[128 128]
+p12,W,[128 128]
+p13,W,[128 128]
+p14,W,[128 128]
+p15,W,[128 128]
+p16,W,[128 128]
+p17,W,[128 128]
+p18,W,[128 128]
+p19,W,[128 128]
+p20,W,[128 128]
+p21,W,[128 128]
+p22,W,[128 128]
+p23,W,[128 128]
+p24,W,[128 128]
+p25,W,[128 128]
+p26,W,[128 128]
+p27,W,[128 128]
+p28,W,[128 128]
+p29,W,[128 128]
+p30,W,[128 128]
+p31,W,[128 128]
+p32,W,[128 128]
+p33,W,[128 128]
+p34,W,[128 128]
+p35,W,[128 128]
+p36,W,[128 128]
+p37,W,[128 128]
+p38,W,[128 128]
+p39,W,[128 128]
+p40,W,[128 128]
+p41,b,[128]
+p42,b,[128]
+p43,b,[128]
+p44,b,[128]
+p45,b,[128]
+p46,b,[128]
+p47,b,[128]
+p48,b,[128]
+p49,b,[128]
+p50,b,[128]
+p51,b,[128]
+p52,b,[128]
+p53,b,[128]
+p54,b,[128]
+p55,b,[128]
+p56,b,[128]
+p57,b,[128]
+p58,b,[128]
+p59,b,[128]
+p60,b,[128]
+p61,b,[128]
+p62,b,[128]
+p63,b,[128]
+p64,b,[128]
+p65,b,[128]
+p66,b,[128]
+p67,b,[128]
+p68,b,[128]
+p69,b,[128]
+p70,b,[128]
+p71,b,[128]
+p72,b,[128]
+p73,b,[128]
+p74,b,[128]
+p75,b,[128]
+p76,b,[128]
+p77,b,[128]
+p78,b,[128]
+p79,b,[128]
+p80,b,[128]
+p81,b,[128]
+
+nodes
+id,optype,label,shape,shape_out
+b000,MatMulRHS,boundary:points,[16 128 128],[16 128]
+n00000,MatMulRHS,input_transform.mlp.conv1,[16 128 128],[16 128]
+n00001,MatMulRHS,input_transform.mlp.bn1,[16 128 128],[16 128]
+n00002,ReLU,input_transform.mlp.relu1,[16 128],[16 128]
+n00003,MatMulRHS,input_transform.mlp.conv2,[16 128 128],[16 128]
+n00004,MatMulRHS,input_transform.mlp.bn2,[16 128 128],[16 128]
+n00005,ReLU,input_transform.mlp.relu2,[16 128],[16 128]
+n00006,MatMulRHS,input_transform.mlp.conv3,[16 128 128],[16 128]
+n00007,MatMulRHS,input_transform.mlp.bn3,[16 128 128],[16 128]
+n00008,ReLU,input_transform.mlp.relu3,[16 128],[16 128]
+n00009,MatMulRHS,input_transform.maxpool,[16 128 128],[16 128]
+n00010,MatMulRHS,input_transform.dense.linear1,[16 128 128],[16 128]
+n00011,MatMulRHS,input_transform.dense.bn1,[16 128 128],[16 128]
+n00012,ReLU,input_transform.dense.relu1,[16 128],[16 128]
+n00013,MatMulRHS,input_transform.dense.linear2,[16 128 128],[16 128]
+n00014,MatMulRHS,input_transform.dense.bn2,[16 128 128],[16 128]
+n00015,ReLU,input_transform.dense.relu2,[16 128],[16 128]
+n00016,MatMulRHS,input_transform.matrix,[16 128 128],[16 128]
+n00017_000,Add,input_transform.apply,[16 128],[16 128]
+n00018,MatMulRHS,mlp1.conv1,[16 128 128],[16 128]
+n00019,MatMulRHS,mlp1.bn1,[16 128 128],[16 128]
+n00020,ReLU,mlp1.relu1,[16 128],[16 128]
+n00021,MatMulRHS,mlp1.conv2,[16 128 128],[16 128]
+n00022,MatMulRHS,mlp1.bn2,[16 128 128],[16 128]
+n00023,ReLU,mlp1.relu2,[16 128],[16 128]
+n00024,MatMulRHS,feature_transform.mlp.conv1,[16 128 128],[16 128]
+n00025,MatMulRHS,feature_transform.mlp.bn1,[16 128 128],[16 128]
+n00026,ReLU,feature_transform.mlp.relu1,[16 128],[16 128]
+n00027,MatMulRHS,feature_transform.mlp.conv2,[16 128 128],[16 128]
+n00028,MatMulRHS,feature_transform.mlp.bn2,[16 128 128],[16 128]
+n00029,ReLU,feature_transform.mlp.relu2,[16 128],[16 128]
+n00030,MatMulRHS,feature_transform.mlp.conv3,[16 128 128],[16 128]
+n00031,MatMulRHS,feature_transform.mlp.bn3,[16 128 128],[16 128]
+n00032,ReLU,feature_transform.mlp.relu3,[16 128],[16 128]
+n00033,MatMulRHS,feature_transform.maxpool,[16 128 128],[16 128]
+n00034,MatMulRHS,feature_transform.dense.linear1,[16 128 128],[16 128]
+n00035,MatMulRHS,feature_transform.dense.bn1,[16 128 128],[16 128]
+n00036,ReLU,feature_transform.dense.relu1,[16 128],[16 128]
+n00037,MatMulRHS,feature_transform.dense.linear2,[16 128 128],[16 128]
+n00038,MatMulRHS,feature_transform.dense.bn2,[16 128 128],[16 128]
+n00039,ReLU,feature_transform.dense.relu2,[16 128],[16 128]
+n00040,MatMulRHS,feature_transform.matrix,[16 128 128],[16 128]
+n00041_000,Add,feature_transform.apply,[16 128],[16 128]
+n00042,MatMulRHS,mlp2.conv1,[16 128 128],[16 128]
+n00043,MatMulRHS,mlp2.bn1,[16 128 128],[16 128]
+n00044,ReLU,mlp2.relu1,[16 128],[16 128]
+n00045,MatMulRHS,mlp2.conv2,[16 128 128],[16 128]
+n00046,MatMulRHS,mlp2.bn2,[16 128 128],[16 128]
+n00047,ReLU,mlp2.relu2,[16 128],[16 128]
+n00048,MatMulRHS,mlp2.conv3,[16 128 128],[16 128]
+n00049,MatMulRHS,mlp2.bn3,[16 128 128],[16 128]
+n00050,ReLU,mlp2.relu3,[16 128],[16 128]
+n00051,MatMulRHS,global_maxpool,[16 128 128],[16 128]
+n00052,MatMulRHS,head.linear1,[16 128 128],[16 128]
+n00053,MatMulRHS,head.bn1,[16 128 128],[16 128]
+n00054,ReLU,head.relu1,[16 128],[16 128]
+n00055,MatMulRHS,head.linear2,[16 128 128],[16 128]
+n00056,MatMulRHS,head.bn2,[16 128 128],[16 128]
+n00057,ReLU,head.relu2,[16 128],[16 128]
+n00058,MatMulRHS,head.logits,[16 128 128],[16 128]
+
+edges
+src,dst
+x000,b000
+p0,b000
+p41,b000
+b000,n00000
+p1,n00000
+p42,n00000
+n00000,n00001
+p2,n00001
+p43,n00001
+n00001,n00002
+n00002,n00003
+p3,n00003
+p44,n00003
+n00003,n00004
+p4,n00004
+p45,n00004
+n00004,n00005
+n00005,n00006
+p5,n00006
+p46,n00006
+n00006,n00007
+p6,n00007
+p47,n00007
+n00007,n00008
+n00008,n00009
+p7,n00009
+p48,n00009
+n00009,n00010
+p8,n00010
+p49,n00010
+n00010,n00011
+p9,n00011
+p50,n00011
+n00011,n00012
+n00012,n00013
+p10,n00013
+p51,n00013
+n00013,n00014
+p11,n00014
+p52,n00014
+n00014,n00015
+n00015,n00016
+p12,n00016
+p53,n00016
+b000,n00017_000
+n00016,n00017_000
+n00017_000,n00018
+p13,n00018
+p54,n00018
+n00018,n00019
+p14,n00019
+p55,n00019
+n00019,n00020
+n00020,n00021
+p15,n00021
+p56,n00021
+n00021,n00022
+p16,n00022
+p57,n00022
+n00022,n00023
+n00023,n00024
+p17,n00024
+p58,n00024
+n00024,n00025
+p18,n00025
+p59,n00025
+n00025,n00026
+n00026,n00027
+p19,n00027
+p60,n00027
+n00027,n00028
+p20,n00028
+p61,n00028
+n00028,n00029
+n00029,n00030
+p21,n00030
+p62,n00030
+n00030,n00031
+p22,n00031
+p63,n00031
+n00031,n00032
+n00032,n00033
+p23,n00033
+p64,n00033
+n00033,n00034
+p24,n00034
+p65,n00034
+n00034,n00035
+p25,n00035
+p66,n00035
+n00035,n00036
+n00036,n00037
+p26,n00037
+p67,n00037
+n00037,n00038
+p27,n00038
+p68,n00038
+n00038,n00039
+n00039,n00040
+p28,n00040
+p69,n00040
+n00023,n00041_000
+n00040,n00041_000
+n00041_000,n00042
+p29,n00042
+p70,n00042
+n00042,n00043
+p30,n00043
+p71,n00043
+n00043,n00044
+n00044,n00045
+p31,n00045
+p72,n00045
+n00045,n00046
+p32,n00046
+p73,n00046
+n00046,n00047
+n00047,n00048
+p33,n00048
+p74,n00048
+n00048,n00049
+p34,n00049
+p75,n00049
+n00049,n00050
+n00050,n00051
+p35,n00051
+p76,n00051
+n00051,n00052
+p36,n00052
+p77,n00052
+n00052,n00053
+p37,n00053
+p78,n00053
+n00053,n00054
+n00054,n00055
+p38,n00055
+p79,n00055
+n00055,n00056
+p39,n00056
+p80,n00056
+n00056,n00057
+n00057,n00058
+p40,n00058
+p81,n00058
+n00058,__OUT__
