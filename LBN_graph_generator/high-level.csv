@@ -1,0 +1,67 @@
+inputs
+id, label, shape
+i0,"In x",[N 128]
+
+parameters
+id, label, shape
+p0,"Wq", [128 128]
+p1,"Wk", [128 128]
+p2,"Wv", [128 128]
+p3,"W0", [128 128]
+p4,"W1", [128 128]
+p5,"W2", [128 128]
+p6,"bq", [128]
+p7,"bk", [128]
+p8,"bv", [128]
+p9,"b0", [128]
+p10,"b1", [128]
+p11,"b2", [128]
+
+nodes
+id, optype, label, shape, shape_out
+n0, "MatMulRHS", "Q", [N 128 128], [N 128]
+n1, "MatMulRHS", "K", [N 128 128], [N 128]
+n2, "MatMulRHS", "V", [N 128 128], [N 128]
+n3, "BatchMatMul", "QK", [4 N 32 N], [4*N N]
+n4, "SoftMax", "SM", [4*N N], [4*N N]
+n5, "BatchMatMul", "SMV", [4 N N 32], [N 128]
+n6, "MatMulRHS", "SMVW0", [N 128 128], [N 128]
+n7, "Add", "add3", [N 128], [N 128]
+n8, "LayerNorm", "LN", [N 128], [N 128]
+n9, "MatMulRHS", "mmadW1_ReLu", [N 128 128], [N 128]
+n11, "MatMulRHS", "mmadW2", [N 128 128], [N 128]
+n12, "Add", "add5", [N 128], [N 128]
+n13, "LayerNorm", "LN2", [N 128], [N 128]
+
+edges
+src,dst
+i0,n0
+i0,n1
+i0,n2
+p0,n0
+p1,n1
+p2,n2
+p6,n0
+p7,n1
+p8,n2
+n0,n3
+n1,n3
+n3,n4
+n4,n5
+n2,n5
+n5,n6
+p3,n6
+p9,n6
+i0,n7
+n6,n7
+n7,n8
+p4,n9
+p10,n9
+n8,n9
+n9,n11
+p5,n11
+p11,n11
+n11,n12
+n8,n12
+n12,n13
+n13,14

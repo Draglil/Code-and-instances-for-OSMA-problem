@@ -1,0 +1,6 @@
+seed: 31
+output: gen
+
+3-2-barrel
+3-2-barrel
+3-2-barrel

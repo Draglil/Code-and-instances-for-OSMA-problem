@@ -1,0 +1,58 @@
+inputs
+id,label,shape
+i0,In X,[16 128]
+
+nodes
+id,optype,label,shape,shape_out
+n1,MatMulRHS,op_n1,[16 128 128],[16 128]
+n2,MatMulRHS,op_n2,[16 128 128],[16 128]
+n3,MatMulRHS,op_n3,[16 128 128],[16 128]
+n4,MatMulRHS,op_n4,[16 128 128],[16 128]
+n5,LayerNorm,op_n5,[16 128],[16 128]
+n6,MatMulRHS,op_n6,[16 128 128],[16 128]
+n7,LayerNorm,op_n7,[16 128],[16 128]
+n8,LayerNorm,op_n8,[16 128],[16 128]
+n9,LayerNorm,op_n9,[16 128],[16 128]
+n10,MatMulRHS,op_n10,[16 128 128],[16 128]
+n11,MatMulRHS,op_n11,[16 128 128],[16 128]
+n12,MatMulRHS,op_n12,[16 128 128],[16 128]
+n13,LayerNorm,op_n13,[16 128],[16 128]
+n14,MatMulRHS,op_n14,[16 128 128],[16 128]
+n15,LayerNorm,op_n15,[16 128],[16 128]
+n16,LayerNorm,op_n16,[16 128],[16 128]
+n17,MatMulRHS,op_n17,[16 128 128],[16 128]
+n18,MatMulRHS,op_n18,[16 128 128],[16 128]
+n19,MatMulRHS,op_n19,[16 128 128],[16 128]
+n20,MatMulRHS,op_n20,[16 128 128],[16 128]
+n21,Add,op_n21,[16 128],[16 128]
+n22,Add,op_n22,[16 128],[16 128]
+n23,Add,op_n23,[16 128],[16 128]
+
+edges
+src,dst
+i0,n1
+n6,n10
+n7,n11
+n8,n12
+n9,n13
+n10,n14
+n11,n15
+n12,n16
+n13,n17
+n14,n18
+n15,n19
+i0,n2
+n16,n20
+n17,n21
+n18,n21
+n19,n22
+n20,n22
+n22,n23
+n21,n23
+i0,n3
+i0,n4
+n1,n5
+n2,n6
+n3,n7
+n4,n8
+n5,n9
