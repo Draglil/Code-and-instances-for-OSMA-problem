@@ -1,0 +1,7 @@
+in_fmt,out_fmt,shape,latency,EU,label
+f0,f3,[16 16],111,MTE3,DataCopy_UB_L1_nD_Nz
+f1,f0,[16 128],147,VEC,Adds_Nz_nD
+f1,f0,[32 128],283,VEC,Adds_Nz_nD
+f5,f2,[16 128],400,MTE2,DataCopy_GM_L1_nD_nD
+f1,f3,[16 128],32,MTE3,DataCopy_UB_L1_nD_nD
+f0,f2,[16 128],32,MTE3,DataCopy_UB_L1_nD_nD

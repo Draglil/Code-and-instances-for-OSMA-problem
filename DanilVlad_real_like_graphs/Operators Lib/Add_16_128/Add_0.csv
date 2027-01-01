@@ -1,0 +1,25 @@
+inputs
+id,label,shape,format
+i0,X_fp16,[16 128],f0
+i1,Y_fp16,[16 128],f0
+
+parameters
+id,label,shape
+
+output
+id,label,shape,format
+out,Z_fp16,[16 128],f0
+
+nodes
+id,label,EU,latency
+n0,Add_fp16_count2048_API,VEC,40
+
+edges
+src,dst
+i0,n0
+i1,n0
+n0,out
+
+temp_buffers
+UB,L0A,L0B,L0C
+2048,0,0,0

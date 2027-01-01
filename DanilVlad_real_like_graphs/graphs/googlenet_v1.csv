@@ -1,0 +1,658 @@
+inputs
+id,label,shape
+x000,image,[16 128]
+
+parameters
+id,label,shape
+p0,W,[128 128]
+p1,W,[128 128]
+p2,W,[128 128]
+p3,W,[128 128]
+p4,W,[128 128]
+p5,W,[128 128]
+p6,W,[128 128]
+p7,W,[128 128]
+p8,W,[128 128]
+p9,W,[128 128]
+p10,W,[128 128]
+p11,W,[128 128]
+p12,W,[128 128]
+p13,W,[128 128]
+p14,W,[128 128]
+p15,W,[128 128]
+p16,W,[128 128]
+p17,W,[128 128]
+p18,W,[128 128]
+p19,W,[128 128]
+p20,W,[128 128]
+p21,W,[128 128]
+p22,W,[128 128]
+p23,W,[128 128]
+p24,W,[128 128]
+p25,W,[128 128]
+p26,W,[128 128]
+p27,W,[128 128]
+p28,W,[128 128]
+p29,W,[128 128]
+p30,W,[128 128]
+p31,W,[128 128]
+p32,W,[128 128]
+p33,W,[128 128]
+p34,W,[128 128]
+p35,W,[128 128]
+p36,W,[128 128]
+p37,W,[128 128]
+p38,W,[128 128]
+p39,W,[128 128]
+p40,W,[128 128]
+p41,W,[128 128]
+p42,W,[128 128]
+p43,W,[128 128]
+p44,W,[128 128]
+p45,W,[128 128]
+p46,W,[128 128]
+p47,W,[128 128]
+p48,W,[128 128]
+p49,W,[128 128]
+p50,W,[128 128]
+p51,W,[128 128]
+p52,W,[128 128]
+p53,W,[128 128]
+p54,W,[128 128]
+p55,W,[128 128]
+p56,W,[128 128]
+p57,W,[128 128]
+p58,W,[128 128]
+p59,W,[128 128]
+p60,W,[128 128]
+p61,W,[128 128]
+p62,W,[128 128]
+p63,W,[128 128]
+p64,W,[128 128]
+p65,W,[128 128]
+p66,W,[128 128]
+p67,W,[128 128]
+p68,W,[128 128]
+p69,W,[128 128]
+p70,W,[128 128]
+p71,W,[128 128]
+p72,W,[128 128]
+p73,W,[128 128]
+p74,W,[128 128]
+p75,b,[128]
+p76,b,[128]
+p77,b,[128]
+p78,b,[128]
+p79,b,[128]
+p80,b,[128]
+p81,b,[128]
+p82,b,[128]
+p83,b,[128]
+p84,b,[128]
+p85,b,[128]
+p86,b,[128]
+p87,b,[128]
+p88,b,[128]
+p89,b,[128]
+p90,b,[128]
+p91,b,[128]
+p92,b,[128]
+p93,b,[128]
+p94,b,[128]
+p95,b,[128]
+p96,b,[128]
+p97,b,[128]
+p98,b,[128]
+p99,b,[128]
+p100,b,[128]
+p101,b,[128]
+p102,b,[128]
+p103,b,[128]
+p104,b,[128]
+p105,b,[128]
+p106,b,[128]
+p107,b,[128]
+p108,b,[128]
+p109,b,[128]
+p110,b,[128]
+p111,b,[128]
+p112,b,[128]
+p113,b,[128]
+p114,b,[128]
+p115,b,[128]
+p116,b,[128]
+p117,b,[128]
+p118,b,[128]
+p119,b,[128]
+p120,b,[128]
+p121,b,[128]
+p122,b,[128]
+p123,b,[128]
+p124,b,[128]
+p125,b,[128]
+p126,b,[128]
+p127,b,[128]
+p128,b,[128]
+p129,b,[128]
+p130,b,[128]
+p131,b,[128]
+p132,b,[128]
+p133,b,[128]
+p134,b,[128]
+p135,b,[128]
+p136,b,[128]
+p137,b,[128]
+p138,b,[128]
+p139,b,[128]
+p140,b,[128]
+p141,b,[128]
+p142,b,[128]
+p143,b,[128]
+p144,b,[128]
+p145,b,[128]
+p146,b,[128]
+p147,b,[128]
+p148,b,[128]
+p149,b,[128]
+
+nodes
+id,optype,label,shape,shape_out
+b000,MatMulRHS,boundary:image,[16 128 128],[16 128]
+n00000,MatMulRHS,stem.conv7,[16 128 128],[16 128]
+n00001,ReLU,stem.relu7,[16 128],[16 128]
+n00002,MatMulRHS,stem.pool1,[16 128 128],[16 128]
+n00003,MatMulRHS,stem.lrn1,[16 128 128],[16 128]
+n00004,MatMulRHS,stem.reduce.conv,[16 128 128],[16 128]
+n00005,ReLU,stem.reduce.relu,[16 128],[16 128]
+n00006,MatMulRHS,stem.spatial.conv,[16 128 128],[16 128]
+n00007,ReLU,stem.spatial.relu,[16 128],[16 128]
+n00008,MatMulRHS,stem.lrn2,[16 128 128],[16 128]
+n00009,MatMulRHS,stem.pool2,[16 128 128],[16 128]
+n00010,MatMulRHS,inception3a.branch1.conv,[16 128 128],[16 128]
+n00011,ReLU,inception3a.branch1.relu,[16 128],[16 128]
+n00012,MatMulRHS,inception3a.branch3.reduce.conv,[16 128 128],[16 128]
+n00013,ReLU,inception3a.branch3.reduce.relu,[16 128],[16 128]
+n00014,MatMulRHS,inception3a.branch3.spatial.conv,[16 128 128],[16 128]
+n00015,ReLU,inception3a.branch3.spatial.relu,[16 128],[16 128]
+n00016,MatMulRHS,inception3a.branch5.reduce.conv,[16 128 128],[16 128]
+n00017,ReLU,inception3a.branch5.reduce.relu,[16 128],[16 128]
+n00018,MatMulRHS,inception3a.branch5.spatial.conv,[16 128 128],[16 128]
+n00019,ReLU,inception3a.branch5.spatial.relu,[16 128],[16 128]
+n00020,MatMulRHS,inception3a.pool,[16 128 128],[16 128]
+n00021,MatMulRHS,inception3a.pool_projection.conv,[16 128 128],[16 128]
+n00022,ReLU,inception3a.pool_projection.relu,[16 128],[16 128]
+n00023_000,Add,inception3a.concat,[16 128],[16 128]
+n00023_001,Add,inception3a.concat,[16 128],[16 128]
+n00023_002,Add,inception3a.concat,[16 128],[16 128]
+n00024,MatMulRHS,inception3b.branch1.conv,[16 128 128],[16 128]
+n00025,ReLU,inception3b.branch1.relu,[16 128],[16 128]
+n00026,MatMulRHS,inception3b.branch3.reduce.conv,[16 128 128],[16 128]
+n00027,ReLU,inception3b.branch3.reduce.relu,[16 128],[16 128]
+n00028,MatMulRHS,inception3b.branch3.spatial.conv,[16 128 128],[16 128]
+n00029,ReLU,inception3b.branch3.spatial.relu,[16 128],[16 128]
+n00030,MatMulRHS,inception3b.branch5.reduce.conv,[16 128 128],[16 128]
+n00031,ReLU,inception3b.branch5.reduce.relu,[16 128],[16 128]
+n00032,MatMulRHS,inception3b.branch5.spatial.conv,[16 128 128],[16 128]
+n00033,ReLU,inception3b.branch5.spatial.relu,[16 128],[16 128]
+n00034,MatMulRHS,inception3b.pool,[16 128 128],[16 128]
+n00035,MatMulRHS,inception3b.pool_projection.conv,[16 128 128],[16 128]
+n00036,ReLU,inception3b.pool_projection.relu,[16 128],[16 128]
+n00037_000,Add,inception3b.concat,[16 128],[16 128]
+n00037_001,Add,inception3b.concat,[16 128],[16 128]
+n00037_002,Add,inception3b.concat,[16 128],[16 128]
+n00038,MatMulRHS,after_3b.pool,[16 128 128],[16 128]
+n00039,MatMulRHS,inception4a.branch1.conv,[16 128 128],[16 128]
+n00040,ReLU,inception4a.branch1.relu,[16 128],[16 128]
+n00041,MatMulRHS,inception4a.branch3.reduce.conv,[16 128 128],[16 128]
+n00042,ReLU,inception4a.branch3.reduce.relu,[16 128],[16 128]
+n00043,MatMulRHS,inception4a.branch3.spatial.conv,[16 128 128],[16 128]
+n00044,ReLU,inception4a.branch3.spatial.relu,[16 128],[16 128]
+n00045,MatMulRHS,inception4a.branch5.reduce.conv,[16 128 128],[16 128]
+n00046,ReLU,inception4a.branch5.reduce.relu,[16 128],[16 128]
+n00047,MatMulRHS,inception4a.branch5.spatial.conv,[16 128 128],[16 128]
+n00048,ReLU,inception4a.branch5.spatial.relu,[16 128],[16 128]
+n00049,MatMulRHS,inception4a.pool,[16 128 128],[16 128]
+n00050,MatMulRHS,inception4a.pool_projection.conv,[16 128 128],[16 128]
+n00051,ReLU,inception4a.pool_projection.relu,[16 128],[16 128]
+n00052_000,Add,inception4a.concat,[16 128],[16 128]
+n00052_001,Add,inception4a.concat,[16 128],[16 128]
+n00052_002,Add,inception4a.concat,[16 128],[16 128]
+n00053,MatMulRHS,inception4b.branch1.conv,[16 128 128],[16 128]
+n00054,ReLU,inception4b.branch1.relu,[16 128],[16 128]
+n00055,MatMulRHS,inception4b.branch3.reduce.conv,[16 128 128],[16 128]
+n00056,ReLU,inception4b.branch3.reduce.relu,[16 128],[16 128]
+n00057,MatMulRHS,inception4b.branch3.spatial.conv,[16 128 128],[16 128]
+n00058,ReLU,inception4b.branch3.spatial.relu,[16 128],[16 128]
+n00059,MatMulRHS,inception4b.branch5.reduce.conv,[16 128 128],[16 128]
+n00060,ReLU,inception4b.branch5.reduce.relu,[16 128],[16 128]
+n00061,MatMulRHS,inception4b.branch5.spatial.conv,[16 128 128],[16 128]
+n00062,ReLU,inception4b.branch5.spatial.relu,[16 128],[16 128]
+n00063,MatMulRHS,inception4b.pool,[16 128 128],[16 128]
+n00064,MatMulRHS,inception4b.pool_projection.conv,[16 128 128],[16 128]
+n00065,ReLU,inception4b.pool_projection.relu,[16 128],[16 128]
+n00066_000,Add,inception4b.concat,[16 128],[16 128]
+n00066_001,Add,inception4b.concat,[16 128],[16 128]
+n00066_002,Add,inception4b.concat,[16 128],[16 128]
+n00067,MatMulRHS,inception4c.branch1.conv,[16 128 128],[16 128]
+n00068,ReLU,inception4c.branch1.relu,[16 128],[16 128]
+n00069,MatMulRHS,inception4c.branch3.reduce.conv,[16 128 128],[16 128]
+n00070,ReLU,inception4c.branch3.reduce.relu,[16 128],[16 128]
+n00071,MatMulRHS,inception4c.branch3.spatial.conv,[16 128 128],[16 128]
+n00072,ReLU,inception4c.branch3.spatial.relu,[16 128],[16 128]
+n00073,MatMulRHS,inception4c.branch5.reduce.conv,[16 128 128],[16 128]
+n00074,ReLU,inception4c.branch5.reduce.relu,[16 128],[16 128]
+n00075,MatMulRHS,inception4c.branch5.spatial.conv,[16 128 128],[16 128]
+n00076,ReLU,inception4c.branch5.spatial.relu,[16 128],[16 128]
+n00077,MatMulRHS,inception4c.pool,[16 128 128],[16 128]
+n00078,MatMulRHS,inception4c.pool_projection.conv,[16 128 128],[16 128]
+n00079,ReLU,inception4c.pool_projection.relu,[16 128],[16 128]
+n00080_000,Add,inception4c.concat,[16 128],[16 128]
+n00080_001,Add,inception4c.concat,[16 128],[16 128]
+n00080_002,Add,inception4c.concat,[16 128],[16 128]
+n00081,MatMulRHS,inception4d.branch1.conv,[16 128 128],[16 128]
+n00082,ReLU,inception4d.branch1.relu,[16 128],[16 128]
+n00083,MatMulRHS,inception4d.branch3.reduce.conv,[16 128 128],[16 128]
+n00084,ReLU,inception4d.branch3.reduce.relu,[16 128],[16 128]
+n00085,MatMulRHS,inception4d.branch3.spatial.conv,[16 128 128],[16 128]
+n00086,ReLU,inception4d.branch3.spatial.relu,[16 128],[16 128]
+n00087,MatMulRHS,inception4d.branch5.reduce.conv,[16 128 128],[16 128]
+n00088,ReLU,inception4d.branch5.reduce.relu,[16 128],[16 128]
+n00089,MatMulRHS,inception4d.branch5.spatial.conv,[16 128 128],[16 128]
+n00090,ReLU,inception4d.branch5.spatial.relu,[16 128],[16 128]
+n00091,MatMulRHS,inception4d.pool,[16 128 128],[16 128]
+n00092,MatMulRHS,inception4d.pool_projection.conv,[16 128 128],[16 128]
+n00093,ReLU,inception4d.pool_projection.relu,[16 128],[16 128]
+n00094_000,Add,inception4d.concat,[16 128],[16 128]
+n00094_001,Add,inception4d.concat,[16 128],[16 128]
+n00094_002,Add,inception4d.concat,[16 128],[16 128]
+n00095,MatMulRHS,inception4e.branch1.conv,[16 128 128],[16 128]
+n00096,ReLU,inception4e.branch1.relu,[16 128],[16 128]
+n00097,MatMulRHS,inception4e.branch3.reduce.conv,[16 128 128],[16 128]
+n00098,ReLU,inception4e.branch3.reduce.relu,[16 128],[16 128]
+n00099,MatMulRHS,inception4e.branch3.spatial.conv,[16 128 128],[16 128]
+n00100,ReLU,inception4e.branch3.spatial.relu,[16 128],[16 128]
+n00101,MatMulRHS,inception4e.branch5.reduce.conv,[16 128 128],[16 128]
+n00102,ReLU,inception4e.branch5.reduce.relu,[16 128],[16 128]
+n00103,MatMulRHS,inception4e.branch5.spatial.conv,[16 128 128],[16 128]
+n00104,ReLU,inception4e.branch5.spatial.relu,[16 128],[16 128]
+n00105,MatMulRHS,inception4e.pool,[16 128 128],[16 128]
+n00106,MatMulRHS,inception4e.pool_projection.conv,[16 128 128],[16 128]
+n00107,ReLU,inception4e.pool_projection.relu,[16 128],[16 128]
+n00108_000,Add,inception4e.concat,[16 128],[16 128]
+n00108_001,Add,inception4e.concat,[16 128],[16 128]
+n00108_002,Add,inception4e.concat,[16 128],[16 128]
+n00109,MatMulRHS,after_4e.pool,[16 128 128],[16 128]
+n00110,MatMulRHS,inception5a.branch1.conv,[16 128 128],[16 128]
+n00111,ReLU,inception5a.branch1.relu,[16 128],[16 128]
+n00112,MatMulRHS,inception5a.branch3.reduce.conv,[16 128 128],[16 128]
+n00113,ReLU,inception5a.branch3.reduce.relu,[16 128],[16 128]
+n00114,MatMulRHS,inception5a.branch3.spatial.conv,[16 128 128],[16 128]
+n00115,ReLU,inception5a.branch3.spatial.relu,[16 128],[16 128]
+n00116,MatMulRHS,inception5a.branch5.reduce.conv,[16 128 128],[16 128]
+n00117,ReLU,inception5a.branch5.reduce.relu,[16 128],[16 128]
+n00118,MatMulRHS,inception5a.branch5.spatial.conv,[16 128 128],[16 128]
+n00119,ReLU,inception5a.branch5.spatial.relu,[16 128],[16 128]
+n00120,MatMulRHS,inception5a.pool,[16 128 128],[16 128]
+n00121,MatMulRHS,inception5a.pool_projection.conv,[16 128 128],[16 128]
+n00122,ReLU,inception5a.pool_projection.relu,[16 128],[16 128]
+n00123_000,Add,inception5a.concat,[16 128],[16 128]
+n00123_001,Add,inception5a.concat,[16 128],[16 128]
+n00123_002,Add,inception5a.concat,[16 128],[16 128]
+n00124,MatMulRHS,inception5b.branch1.conv,[16 128 128],[16 128]
+n00125,ReLU,inception5b.branch1.relu,[16 128],[16 128]
+n00126,MatMulRHS,inception5b.branch3.reduce.conv,[16 128 128],[16 128]
+n00127,ReLU,inception5b.branch3.reduce.relu,[16 128],[16 128]
+n00128,MatMulRHS,inception5b.branch3.spatial.conv,[16 128 128],[16 128]
+n00129,ReLU,inception5b.branch3.spatial.relu,[16 128],[16 128]
+n00130,MatMulRHS,inception5b.branch5.reduce.conv,[16 128 128],[16 128]
+n00131,ReLU,inception5b.branch5.reduce.relu,[16 128],[16 128]
+n00132,MatMulRHS,inception5b.branch5.spatial.conv,[16 128 128],[16 128]
+n00133,ReLU,inception5b.branch5.spatial.relu,[16 128],[16 128]
+n00134,MatMulRHS,inception5b.pool,[16 128 128],[16 128]
+n00135,MatMulRHS,inception5b.pool_projection.conv,[16 128 128],[16 128]
+n00136,ReLU,inception5b.pool_projection.relu,[16 128],[16 128]
+n00137_000,Add,inception5b.concat,[16 128],[16 128]
+n00137_001,Add,inception5b.concat,[16 128],[16 128]
+n00137_002,Add,inception5b.concat,[16 128],[16 128]
+n00138,MatMulRHS,head.pool,[16 128 128],[16 128]
+n00139,MatMulRHS,head.logits,[16 128 128],[16 128]
+
+edges
+src,dst
+x000,b000
+p0,b000
+p75,b000
+b000,n00000
+p1,n00000
+p76,n00000
+n00000,n00001
+n00001,n00002
+p2,n00002
+p77,n00002
+n00002,n00003
+p3,n00003
+p78,n00003
+n00003,n00004
+p4,n00004
+p79,n00004
+n00004,n00005
+n00005,n00006
+p5,n00006
+p80,n00006
+n00006,n00007
+n00007,n00008
+p6,n00008
+p81,n00008
+n00008,n00009
+p7,n00009
+p82,n00009
+n00009,n00010
+p8,n00010
+p83,n00010
+n00010,n00011
+n00009,n00012
+p9,n00012
+p84,n00012
+n00012,n00013
+n00013,n00014
+p10,n00014
+p85,n00014
+n00014,n00015
+n00009,n00016
+p11,n00016
+p86,n00016
+n00016,n00017
+n00017,n00018
+p12,n00018
+p87,n00018
+n00018,n00019
+n00009,n00020
+p13,n00020
+p88,n00020
+n00020,n00021
+p14,n00021
+p89,n00021
+n00021,n00022
+n00011,n00023_000
+n00015,n00023_000
+n00019,n00023_001
+n00022,n00023_001
+n00023_000,n00023_002
+n00023_001,n00023_002
+n00023_002,n00024
+p15,n00024
+p90,n00024
+n00024,n00025
+n00023_002,n00026
+p16,n00026
+p91,n00026
+n00026,n00027
+n00027,n00028
+p17,n00028
+p92,n00028
+n00028,n00029
+n00023_002,n00030
+p18,n00030
+p93,n00030
+n00030,n00031
+n00031,n00032
+p19,n00032
+p94,n00032
+n00032,n00033
+n00023_002,n00034
+p20,n00034
+p95,n00034
+n00034,n00035
+p21,n00035
+p96,n00035
+n00035,n00036
+n00025,n00037_000
+n00029,n00037_000
+n00033,n00037_001
+n00036,n00037_001
+n00037_000,n00037_002
+n00037_001,n00037_002
+n00037_002,n00038
+p22,n00038
+p97,n00038
+n00038,n00039
+p23,n00039
+p98,n00039
+n00039,n00040
+n00038,n00041
+p24,n00041
+p99,n00041
+n00041,n00042
+n00042,n00043
+p25,n00043
+p100,n00043
+n00043,n00044
+n00038,n00045
+p26,n00045
+p101,n00045
+n00045,n00046
+n00046,n00047
+p27,n00047
+p102,n00047
+n00047,n00048
+n00038,n00049
+p28,n00049
+p103,n00049
+n00049,n00050
+p29,n00050
+p104,n00050
+n00050,n00051
+n00040,n00052_000
+n00044,n00052_000
+n00048,n00052_001
+n00051,n00052_001
+n00052_000,n00052_002
+n00052_001,n00052_002
+n00052_002,n00053
+p30,n00053
+p105,n00053
+n00053,n00054
+n00052_002,n00055
+p31,n00055
+p106,n00055
+n00055,n00056
+n00056,n00057
+p32,n00057
+p107,n00057
+n00057,n00058
+n00052_002,n00059
+p33,n00059
+p108,n00059
+n00059,n00060
+n00060,n00061
+p34,n00061
+p109,n00061
+n00061,n00062
+n00052_002,n00063
+p35,n00063
+p110,n00063
+n00063,n00064
+p36,n00064
+p111,n00064
+n00064,n00065
+n00054,n00066_000
+n00058,n00066_000
+n00062,n00066_001
+n00065,n00066_001
+n00066_000,n00066_002
+n00066_001,n00066_002
+n00066_002,n00067
+p37,n00067
+p112,n00067
+n00067,n00068
+n00066_002,n00069
+p38,n00069
+p113,n00069
+n00069,n00070
+n00070,n00071
+p39,n00071
+p114,n00071
+n00071,n00072
+n00066_002,n00073
+p40,n00073
+p115,n00073
+n00073,n00074
+n00074,n00075
+p41,n00075
+p116,n00075
+n00075,n00076
+n00066_002,n00077
+p42,n00077
+p117,n00077
+n00077,n00078
+p43,n00078
+p118,n00078
+n00078,n00079
+n00068,n00080_000
+n00072,n00080_000
+n00076,n00080_001
+n00079,n00080_001
+n00080_000,n00080_002
+n00080_001,n00080_002
+n00080_002,n00081
+p44,n00081
+p119,n00081
+n00081,n00082
+n00080_002,n00083
+p45,n00083
+p120,n00083
+n00083,n00084
+n00084,n00085
+p46,n00085
+p121,n00085
+n00085,n00086
+n00080_002,n00087
+p47,n00087
+p122,n00087
+n00087,n00088
+n00088,n00089
+p48,n00089
+p123,n00089
+n00089,n00090
+n00080_002,n00091
+p49,n00091
+p124,n00091
+n00091,n00092
+p50,n00092
+p125,n00092
+n00092,n00093
+n00082,n00094_000
+n00086,n00094_000
+n00090,n00094_001
+n00093,n00094_001
+n00094_000,n00094_002
+n00094_001,n00094_002
+n00094_002,n00095
+p51,n00095
+p126,n00095
+n00095,n00096
+n00094_002,n00097
+p52,n00097
+p127,n00097
+n00097,n00098
+n00098,n00099
+p53,n00099
+p128,n00099
+n00099,n00100
+n00094_002,n00101
+p54,n00101
+p129,n00101
+n00101,n00102
+n00102,n00103
+p55,n00103
+p130,n00103
+n00103,n00104
+n00094_002,n00105
+p56,n00105
+p131,n00105
+n00105,n00106
+p57,n00106
+p132,n00106
+n00106,n00107
+n00096,n00108_000
+n00100,n00108_000
+n00104,n00108_001
+n00107,n00108_001
+n00108_000,n00108_002
+n00108_001,n00108_002
+n00108_002,n00109
+p58,n00109
+p133,n00109
+n00109,n00110
+p59,n00110
+p134,n00110
+n00110,n00111
+n00109,n00112
+p60,n00112
+p135,n00112
+n00112,n00113
+n00113,n00114
+p61,n00114
+p136,n00114
+n00114,n00115
+n00109,n00116
+p62,n00116
+p137,n00116
+n00116,n00117
+n00117,n00118
+p63,n00118
+p138,n00118
+n00118,n00119
+n00109,n00120
+p64,n00120
+p139,n00120
+n00120,n00121
+p65,n00121
+p140,n00121
+n00121,n00122
+n00111,n00123_000
+n00115,n00123_000
+n00119,n00123_001
+n00122,n00123_001
+n00123_000,n00123_002
+n00123_001,n00123_002
+n00123_002,n00124
+p66,n00124
+p141,n00124
+n00124,n00125
+n00123_002,n00126
+p67,n00126
+p142,n00126
+n00126,n00127
+n00127,n00128
+p68,n00128
+p143,n00128
+n00128,n00129
+n00123_002,n00130
+p69,n00130
+p144,n00130
+n00130,n00131
+n00131,n00132
+p70,n00132
+p145,n00132
+n00132,n00133
+n00123_002,n00134
+p71,n00134
+p146,n00134
+n00134,n00135
+p72,n00135
+p147,n00135
+n00135,n00136
+n00125,n00137_000
+n00129,n00137_000
+n00133,n00137_001
+n00136,n00137_001
+n00137_000,n00137_002
+n00137_001,n00137_002
+n00137_002,n00138
+p73,n00138
+p148,n00138
+n00138,n00139
+p74,n00139
+p149,n00139
+n00139,__OUT__

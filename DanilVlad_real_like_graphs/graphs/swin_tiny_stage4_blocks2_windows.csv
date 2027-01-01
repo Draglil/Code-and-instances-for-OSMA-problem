@@ -1,0 +1,171 @@
+inputs
+id,label,shape
+x000,window0_0,[16 128]
+
+parameters
+id,label,shape
+p0,W,[128 128]
+p1,W,[128 128]
+p2,W,[128 128]
+p3,W,[128 128]
+p4,W,[128 128]
+p5,W,[128 128]
+p6,W,[128 128]
+p7,W,[128 128]
+p8,W,[128 128]
+p9,W,[128 128]
+p10,W,[128 128]
+p11,W,[128 128]
+p12,W,[128 128]
+p13,W,[128 128]
+p14,W,[128 128]
+p15,W,[128 128]
+p16,W,[128 128]
+p17,W,[128 128]
+p18,W,[128 128]
+p19,W,[128 128]
+p20,W,[128 128]
+p21,b,[128]
+p22,b,[128]
+p23,b,[128]
+p24,b,[128]
+p25,b,[128]
+p26,b,[128]
+p27,b,[128]
+p28,b,[128]
+p29,b,[128]
+p30,b,[128]
+p31,b,[128]
+p32,b,[128]
+p33,b,[128]
+p34,b,[128]
+p35,b,[128]
+p36,b,[128]
+p37,b,[128]
+p38,b,[128]
+p39,b,[128]
+p40,b,[128]
+p41,b,[128]
+
+nodes
+id,optype,label,shape,shape_out
+b000,MatMulRHS,boundary:window0_0,[16 128 128],[16 128]
+n00000,LayerNorm,stage4.block1.w0_0.attn_norm,[16 128],[16 128]
+n00001,MatMulRHS,stage4.block1.w0_0.attention.qkv,[16 128 128],[16 128]
+n00002,MatMulRHS,stage4.block1.w0_0.attention.key_transpose,[16 128 128],[16 128]
+n00003_000,Add,stage4.block1.w0_0.attention.qk,[16 128],[16 128]
+n00004,MatMulRHS,stage4.block1.w0_0.attention.scale,[16 128 128],[16 128]
+n00005,MatMulRHS,stage4.block1.w0_0.attention.relative_bias,[16 128 128],[16 128]
+n00006,MatMulRHS,stage4.block1.w0_0.attention.softmax,[16 128 128],[16 128]
+n00007_000,Add,stage4.block1.w0_0.attention.av,[16 128],[16 128]
+n00008,MatMulRHS,stage4.block1.w0_0.attention.merge_heads,[16 128 128],[16 128]
+n00009,MatMulRHS,stage4.block1.w0_0.attention.out,[16 128 128],[16 128]
+n00010_000,Add,stage4.block1.w0_0.attention_residual,[16 128],[16 128]
+n00011,LayerNorm,stage4.block1.w0_0.ffn.norm,[16 128],[16 128]
+n00012,MatMulRHS,stage4.block1.w0_0.ffn.up,[16 128 128],[16 128]
+n00013,MatMulRHS,stage4.block1.w0_0.ffn.gelu,[16 128 128],[16 128]
+n00014,MatMulRHS,stage4.block1.w0_0.ffn.down,[16 128 128],[16 128]
+n00015_000,Add,stage4.block1.w0_0.ffn.residual,[16 128],[16 128]
+n00016,LayerNorm,stage4.block2.w0_0.attn_norm,[16 128],[16 128]
+n00017,MatMulRHS,stage4.block2.w0_0.attention.qkv,[16 128 128],[16 128]
+n00018,MatMulRHS,stage4.block2.w0_0.attention.key_transpose,[16 128 128],[16 128]
+n00019_000,Add,stage4.block2.w0_0.attention.qk,[16 128],[16 128]
+n00020,MatMulRHS,stage4.block2.w0_0.attention.scale,[16 128 128],[16 128]
+n00021,MatMulRHS,stage4.block2.w0_0.attention.relative_bias,[16 128 128],[16 128]
+n00022,MatMulRHS,stage4.block2.w0_0.attention.softmax,[16 128 128],[16 128]
+n00023_000,Add,stage4.block2.w0_0.attention.av,[16 128],[16 128]
+n00024,MatMulRHS,stage4.block2.w0_0.attention.merge_heads,[16 128 128],[16 128]
+n00025,MatMulRHS,stage4.block2.w0_0.attention.out,[16 128 128],[16 128]
+n00026_000,Add,stage4.block2.w0_0.attention_residual,[16 128],[16 128]
+n00027,LayerNorm,stage4.block2.w0_0.ffn.norm,[16 128],[16 128]
+n00028,MatMulRHS,stage4.block2.w0_0.ffn.up,[16 128 128],[16 128]
+n00029,MatMulRHS,stage4.block2.w0_0.ffn.gelu,[16 128 128],[16 128]
+n00030,MatMulRHS,stage4.block2.w0_0.ffn.down,[16 128 128],[16 128]
+n00031_000,Add,stage4.block2.w0_0.ffn.residual,[16 128],[16 128]
+
+edges
+src,dst
+x000,b000
+p0,b000
+p21,b000
+b000,n00000
+n00000,n00001
+p1,n00001
+p22,n00001
+n00001,n00002
+p2,n00002
+p23,n00002
+n00001,n00003_000
+n00002,n00003_000
+n00003_000,n00004
+p3,n00004
+p24,n00004
+n00004,n00005
+p4,n00005
+p25,n00005
+n00005,n00006
+p5,n00006
+p26,n00006
+n00006,n00007_000
+n00001,n00007_000
+n00007_000,n00008
+p6,n00008
+p27,n00008
+n00008,n00009
+p7,n00009
+p28,n00009
+b000,n00010_000
+n00009,n00010_000
+n00010_000,n00011
+n00011,n00012
+p8,n00012
+p29,n00012
+n00012,n00013
+p9,n00013
+p30,n00013
+n00013,n00014
+p10,n00014
+p31,n00014
+n00010_000,n00015_000
+n00014,n00015_000
+n00015_000,n00016
+n00016,n00017
+p11,n00017
+p32,n00017
+n00017,n00018
+p12,n00018
+p33,n00018
+n00017,n00019_000
+n00018,n00019_000
+n00019_000,n00020
+p13,n00020
+p34,n00020
+n00020,n00021
+p14,n00021
+p35,n00021
+n00021,n00022
+p15,n00022
+p36,n00022
+n00022,n00023_000
+n00017,n00023_000
+n00023_000,n00024
+p16,n00024
+p37,n00024
+n00024,n00025
+p17,n00025
+p38,n00025
+n00015_000,n00026_000
+n00025,n00026_000
+n00026_000,n00027
+n00027,n00028
+p18,n00028
+p39,n00028
+n00028,n00029
+p19,n00029
+p40,n00029
+n00029,n00030
+p20,n00030
+p41,n00030
+n00026_000,n00031_000
+n00030,n00031_000
+n00031_000,__OUT__

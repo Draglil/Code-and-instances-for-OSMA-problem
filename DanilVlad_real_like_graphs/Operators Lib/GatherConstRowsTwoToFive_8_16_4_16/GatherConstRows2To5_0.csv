@@ -1,0 +1,27 @@
+inputs
+id,label,shape,format
+i0,X_fp16,[8 16],f5
+
+parameters
+id,label,shape
+p0,constant_indices_int64,[4]
+
+output
+id,label,shape,format
+out,Y_fp16,[4 16],f5
+
+nodes
+id,label,EU,latency
+n0,DataCopy_GM_UB_X_offset64B_len128B,MTE2,44
+n1,DataCopy_UB_GM,MTE3,44
+
+edges
+src,dst
+i0,n0
+p0,n0
+n0,n1
+n1,out
+
+temp_buffers
+UB,L0A,L0B,L0C
+64,0,0,0

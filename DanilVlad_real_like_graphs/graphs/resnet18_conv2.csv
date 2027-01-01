@@ -1,0 +1,81 @@
+inputs
+id,label,shape
+x000,stage_input,[16 128]
+
+parameters
+id,label,shape
+p0,W,[128 128]
+p1,W,[128 128]
+p2,W,[128 128]
+p3,W,[128 128]
+p4,W,[128 128]
+p5,W,[128 128]
+p6,W,[128 128]
+p7,W,[128 128]
+p8,W,[128 128]
+p9,b,[128]
+p10,b,[128]
+p11,b,[128]
+p12,b,[128]
+p13,b,[128]
+p14,b,[128]
+p15,b,[128]
+p16,b,[128]
+p17,b,[128]
+
+nodes
+id,optype,label,shape,shape_out
+b000,MatMulRHS,boundary:stage_input,[16 128 128],[16 128]
+n00000,MatMulRHS,conv2.block1.conv1,[16 128 128],[16 128]
+n00001,MatMulRHS,conv2.block1.bn1,[16 128 128],[16 128]
+n00002,ReLU,conv2.block1.relu1,[16 128],[16 128]
+n00003,MatMulRHS,conv2.block1.conv2,[16 128 128],[16 128]
+n00004,MatMulRHS,conv2.block1.bn2,[16 128 128],[16 128]
+n00005_000,Add,conv2.block1.add,[16 128],[16 128]
+n00006,ReLU,conv2.block1.out_relu,[16 128],[16 128]
+n00007,MatMulRHS,conv2.block2.conv1,[16 128 128],[16 128]
+n00008,MatMulRHS,conv2.block2.bn1,[16 128 128],[16 128]
+n00009,ReLU,conv2.block2.relu1,[16 128],[16 128]
+n00010,MatMulRHS,conv2.block2.conv2,[16 128 128],[16 128]
+n00011,MatMulRHS,conv2.block2.bn2,[16 128 128],[16 128]
+n00012_000,Add,conv2.block2.add,[16 128],[16 128]
+n00013,ReLU,conv2.block2.out_relu,[16 128],[16 128]
+
+edges
+src,dst
+x000,b000
+p0,b000
+p9,b000
+b000,n00000
+p1,n00000
+p10,n00000
+n00000,n00001
+p2,n00001
+p11,n00001
+n00001,n00002
+n00002,n00003
+p3,n00003
+p12,n00003
+n00003,n00004
+p4,n00004
+p13,n00004
+n00004,n00005_000
+b000,n00005_000
+n00005_000,n00006
+n00006,n00007
+p5,n00007
+p14,n00007
+n00007,n00008
+p6,n00008
+p15,n00008
+n00008,n00009
+n00009,n00010
+p7,n00010
+p16,n00010
+n00010,n00011
+p8,n00011
+p17,n00011
+n00011,n00012_000
+n00006,n00012_000
+n00012_000,n00013
+n00013,__OUT__
